@@ -1,0 +1,1310 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Diary - Dream Life Planner</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <style>
+
+        /* =====================================
+           DIARY EXTRA CSS
+        ===================================== */
+
+        .diary-upload-box {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .diary-upload-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 12px 18px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: #e8f7ff;
+            color: #168bc2;
+
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .diary-upload-btn:hover {
+            transform: translateY(-2px);
+            background: #d8f1ff;
+        }
+
+        .diary-upload-btn.video-btn {
+            background: #f1e9ff;
+            color: #8a55c7;
+        }
+
+        .diary-upload-btn.video-btn:hover {
+            background: #e8dcff;
+        }
+
+        .diary-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .diary-preview img {
+            width: 120px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #dcefff;
+        }
+
+        .diary-preview video {
+            width: 200px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #e7d9ff;
+        }
+
+        .diary-save-cancel {
+            display: flex !important;
+            gap: 12px !important;
+            margin-top: 25px !important;
+            width: 100% !important;
+        }
+
+        .diary-save-cancel button {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+
+            min-height: 48px !important;
+
+            flex: 1 !important;
+
+            cursor: pointer !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .diary-cancel-btn {
+            background: #eee8f7 !important;
+            color: #675a78 !important;
+        }
+
+        .diary-save-btn {
+            background: #62c9f5 !important;
+            color: white !important;
+        }
+
+        .diary-save-btn:hover {
+            background: #43b8ea !important;
+        }
+
+        .diary-cancel-btn:hover {
+            background: #ded5ec !important;
+        }
+
+        .upload-hidden {
+            display: none !important;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div
+    class="app-shell"
+    id="app-shell"
+>
+
+
+    <main class="main-content">
+
+
+        <!-- =====================================
+             TOP BAR
+        ====================================== -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>Diary</h1>
+
+                <p class="greet-sub">
+                    A little space just for your thoughts 💭
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                id="add-diary-btn"
+            >
+
+                <i class="fa-solid fa-feather"></i>
+
+                Write Entry
+
+            </button>
+
+        </div>
+
+
+
+        <!-- =====================================
+             DIARY LIST
+        ====================================== -->
+
+        <div
+            class="diary-grid"
+            id="diary-grid"
+        ></div>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- ==========================================
+     DIARY MODAL
+=========================================== -->
+
+<div
+    class="modal-overlay"
+    id="diary-modal"
+>
+
+
+    <div
+        class="modal-box glass"
+        style="
+            max-height:90vh;
+            overflow-y:auto;
+        "
+    >
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-head">
+
+            <h2>
+                New Diary Entry
+            </h2>
+
+
+            <button
+                type="button"
+                class="modal-close"
+                id="close-diary-btn"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- ==================================
+             FORM
+        =================================== -->
+
+        <form id="diary-form">
+
+
+            <!-- TITLE -->
+
+            <div class="field">
+
+                <label for="diary-title">
+                    Title
+                </label>
+
+
+                <input
+                    class="input"
+                    type="text"
+                    id="diary-title"
+                    placeholder="Give your entry a title..."
+                >
+
+            </div>
+
+
+
+            <!-- MOOD -->
+
+            <div class="field">
+
+                <label>
+                    How are you feeling?
+                </label>
+
+
+                <div
+                    class="mood-picker"
+                    id="mood-picker"
+                >
+
+                    <div
+                        class="mood-opt selected"
+                        data-mood="happy"
+                    >
+                        😊
+                    </div>
+
+                    <div
+                        class="mood-opt"
+                        data-mood="excited"
+                    >
+                        🤩
+                    </div>
+
+                    <div
+                        class="mood-opt"
+                        data-mood="calm"
+                    >
+                        😌
+                    </div>
+
+                    <div
+                        class="mood-opt"
+                        data-mood="grateful"
+                    >
+                        🙏
+                    </div>
+
+                    <div
+                        class="mood-opt"
+                        data-mood="loved"
+                    >
+                        🥰
+                    </div>
+
+                    <div
+                        class="mood-opt"
+                        data-mood="tired"
+                    >
+                        😴
+                    </div>
+
+                    <div
+                        class="mood-opt"
+                        data-mood="sad"
+                    >
+                        😢
+                    </div>
+
+                    <div
+                        class="mood-opt"
+                        data-mood="angry"
+                    >
+                        😠
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DATE -->
+
+            <div class="field">
+
+                <label for="diary-date">
+                    Date
+                </label>
+
+
+                <input
+                    class="input"
+                    type="date"
+                    id="diary-date"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- THOUGHTS -->
+
+            <div class="field">
+
+                <label for="diary-content">
+                    Your Thoughts
+                </label>
+
+
+                <textarea
+                    class="input"
+                    id="diary-content"
+                    rows="6"
+                    placeholder="Write your thoughts here..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 IMAGE + VIDEO
+            =================================== -->
+
+            <div class="field">
+
+                <label>
+                    Add Photos / Videos
+                </label>
+
+
+                <div class="diary-upload-box">
+
+
+                    <!-- IMAGE BUTTON -->
+
+                    <label
+                        for="diary-images"
+                        class="diary-upload-btn"
+                    >
+
+                        <i class="fa-solid fa-image"></i>
+
+                        Add Image
+
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="diary-images"
+                        class="upload-hidden"
+                        accept="image/*"
+                        multiple
+                    >
+
+
+
+                    <!-- VIDEO BUTTON -->
+
+                    <label
+                        for="diary-videos"
+                        class="diary-upload-btn video-btn"
+                    >
+
+                        <i class="fa-solid fa-video"></i>
+
+                        Add Video
+
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="diary-videos"
+                        class="upload-hidden"
+                        accept="video/*"
+                        multiple
+                    >
+
+                </div>
+
+
+                <!-- IMAGE PREVIEW -->
+
+                <div
+                    id="image-preview"
+                    class="diary-preview"
+                ></div>
+
+
+                <!-- VIDEO PREVIEW -->
+
+                <div
+                    id="video-preview"
+                    class="diary-preview"
+                ></div>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 SAVE + CANCEL
+            =================================== -->
+
+            <div class="diary-save-cancel">
+
+
+                <!-- CANCEL -->
+
+                <button
+                    type="button"
+                    id="cancel-diary-btn"
+                    class="btn diary-cancel-btn"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Cancel
+
+                </button>
+
+
+
+                <!-- SAVE -->
+
+                <button
+                    type="submit"
+                    id="save-diary-btn"
+                    class="btn diary-save-btn"
+                >
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Entry
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- TOAST -->
+
+<div
+    id="toast-container"
+></div>
+
+
+
+<!-- ==========================================
+     JAVASCRIPT
+=========================================== -->
+
+<script src="js/api.js"></script>
+
+<script src="js/ui.js"></script>
+
+
+<script>
+
+
+/* =========================================
+   AUTH
+========================================= */
+
+Auth.requireAuth();
+
+mountAppShell("diary.html");
+
+
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+let selectedMood = "happy";
+
+
+const diaryModal =
+    document.getElementById("diary-modal");
+
+
+const diaryForm =
+    document.getElementById("diary-form");
+
+
+const diaryImages =
+    document.getElementById("diary-images");
+
+
+const diaryVideos =
+    document.getElementById("diary-videos");
+
+
+const imagePreview =
+    document.getElementById("image-preview");
+
+
+const videoPreview =
+    document.getElementById("video-preview");
+
+
+
+/* =========================================
+   OPEN DIARY
+========================================= */
+
+document
+    .getElementById("add-diary-btn")
+    .addEventListener("click", function () {
+
+
+        diaryForm.reset();
+
+
+        imagePreview.innerHTML = "";
+
+        videoPreview.innerHTML = "";
+
+
+        selectedMood = "happy";
+
+
+        document
+            .querySelectorAll(".mood-opt")
+            .forEach(function (item) {
+
+                item.classList.remove("selected");
+
+            });
+
+
+        document
+            .querySelector(
+                '.mood-opt[data-mood="happy"]'
+            )
+            .classList.add("selected");
+
+
+        document
+            .getElementById("diary-date")
+            .value = todayISO();
+
+
+        openModal("diary-modal");
+
+    });
+
+
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+document
+    .getElementById("close-diary-btn")
+    .addEventListener("click", function () {
+
+        closeModal("diary-modal");
+
+    });
+
+
+
+/* =========================================
+   CANCEL BUTTON
+========================================= */
+
+document
+    .getElementById("cancel-diary-btn")
+    .addEventListener("click", function () {
+
+
+        diaryForm.reset();
+
+
+        imagePreview.innerHTML = "";
+
+        videoPreview.innerHTML = "";
+
+
+        selectedMood = "happy";
+
+
+        closeModal("diary-modal");
+
+    });
+
+
+
+/* =========================================
+   MOOD
+========================================= */
+
+document
+    .querySelectorAll(".mood-opt")
+    .forEach(function (item) {
+
+
+        item.addEventListener("click", function () {
+
+
+            document
+                .querySelectorAll(".mood-opt")
+                .forEach(function (mood) {
+
+                    mood.classList.remove(
+                        "selected"
+                    );
+
+                });
+
+
+            item.classList.add("selected");
+
+
+            selectedMood =
+                item.dataset.mood;
+
+        });
+
+    });
+
+
+
+/* =========================================
+   IMAGE PREVIEW
+========================================= */
+
+diaryImages.addEventListener(
+    "change",
+    function () {
+
+
+        imagePreview.innerHTML = "";
+
+
+        const files =
+            Array.from(this.files);
+
+
+        if (files.length > 5) {
+
+            alert(
+                "Maximum 5 images only."
+            );
+
+            this.value = "";
+
+            return;
+
+        }
+
+
+        files.forEach(function (file) {
+
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function (event) {
+
+
+                    const img =
+                        document.createElement(
+                            "img"
+                        );
+
+
+                    img.src =
+                        event.target.result;
+
+
+                    imagePreview
+                        .appendChild(img);
+
+                };
+
+
+            reader.readAsDataURL(file);
+
+        });
+
+    }
+);
+
+
+
+/* =========================================
+   VIDEO PREVIEW
+========================================= */
+
+diaryVideos.addEventListener(
+    "change",
+    function () {
+
+
+        videoPreview.innerHTML = "";
+
+
+        const files =
+            Array.from(this.files);
+
+
+        files.forEach(function (file) {
+
+
+            const video =
+                document.createElement(
+                    "video"
+                );
+
+
+            video.src =
+                URL.createObjectURL(file);
+
+
+            video.controls = true;
+
+
+            videoPreview
+                .appendChild(video);
+
+        });
+
+    }
+);
+
+
+
+/* =========================================
+   LOAD DIARY
+========================================= */
+
+async function loadDiary() {
+
+
+    try {
+
+
+        const entries =
+            await Api.getDiary();
+
+
+        const grid =
+            document.getElementById(
+                "diary-grid"
+            );
+
+
+        if (!entries || entries.length === 0) {
+
+
+            grid.innerHTML = `
+
+                <div
+                    class="card empty-state"
+                    style="grid-column:1/-1;"
+                >
+
+                    <i class="fa-solid fa-book"></i>
+
+                    <p>
+                        No diary entries yet.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+
+        grid.innerHTML =
+            entries.map(function (entry) {
+
+
+                return `
+
+                    <div class="card diary-card">
+
+
+                        ${
+                            entry.images &&
+                            entry.images.length
+                                ? `
+
+                            <img
+                                class="diary-card-img"
+                                src="${resolveImg(entry.images[0])}"
+                                alt="Diary image"
+                            >
+
+                            `
+                                : ""
+                        }
+
+
+                        <div
+                            class="diary-card-body"
+                        >
+
+
+                            <div
+                                class="flex-between"
+                            >
+
+                                <div
+                                    class="diary-mood"
+                                >
+
+                                    ${
+                                        MOOD_EMOJI[
+                                            entry.mood
+                                        ] || "📝"
+                                    }
+
+                                </div>
+
+
+                                <button
+                                    type="button"
+                                    class="btn-icon"
+                                    onclick="deleteDiary('${entry._id}')"
+                                >
+
+                                    <i
+                                        class="fa-solid fa-trash"
+                                    ></i>
+
+                                </button>
+
+                            </div>
+
+
+
+                            ${
+                                entry.title
+                                    ? `
+
+                                <h3>
+
+                                    ${entry.title}
+
+                                </h3>
+
+                                `
+                                    : ""
+                            }
+
+
+
+                            <p
+                                class="diary-date"
+                            >
+
+                                ${timeAgoOrDate(entry.date)}
+
+                            </p>
+
+
+
+                            <p
+                                class="diary-content"
+                            >
+
+                                ${entry.content}
+
+                            </p>
+
+
+
+                            ${
+                                entry.images &&
+                                entry.images.length > 1
+                                    ? `
+
+                                <div
+                                    class="diary-img-strip"
+                                >
+
+                                    ${entry.images
+                                        .map(
+                                            function (
+                                                img
+                                            ) {
+
+                                                return `
+
+                                                    <img
+                                                        src="${resolveImg(img)}"
+                                                        alt="Diary image"
+                                                    >
+
+                                                `;
+
+                                            }
+                                        )
+                                        .join("")}
+
+                                </div>
+
+                                `
+                                    : ""
+                            }
+
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+
+    } catch (error) {
+
+
+        console.error(error);
+
+
+        showToast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+
+/* =========================================
+   DELETE DIARY
+========================================= */
+
+async function deleteDiary(id) {
+
+
+    if (
+        !confirm(
+            "Are you sure you want to delete this diary?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+
+        await Api.deleteDiary(id);
+
+
+        showToast(
+            "Diary deleted.",
+            "success"
+        );
+
+
+        loadDiary();
+
+
+    } catch (error) {
+
+
+        showToast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+
+/* =========================================
+   SAVE DIARY
+========================================= */
+
+diaryForm.addEventListener(
+    "submit",
+    async function (event) {
+
+
+        event.preventDefault();
+
+
+        const title =
+            document
+                .getElementById("diary-title")
+                .value
+                .trim();
+
+
+        const content =
+            document
+                .getElementById("diary-content")
+                .value
+                .trim();
+
+
+        const date =
+            document
+                .getElementById("diary-date")
+                .value;
+
+
+
+        if (!date) {
+
+            alert(
+                "Please select a date."
+            );
+
+            return;
+
+        }
+
+
+        if (!content) {
+
+            alert(
+                "Please write your thoughts."
+            );
+
+            return;
+
+        }
+
+
+
+        /* FormData */
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "title",
+            title
+        );
+
+
+        formData.append(
+            "content",
+            content
+        );
+
+
+        formData.append(
+            "mood",
+            selectedMood
+        );
+
+
+        formData.append(
+            "date",
+            date
+        );
+
+
+
+        /* Images */
+
+        const imageFiles =
+            diaryImages.files;
+
+
+        for (
+            let i = 0;
+            i < imageFiles.length;
+            i++
+        ) {
+
+            formData.append(
+                "images",
+                imageFiles[i]
+            );
+
+        }
+
+
+
+        /* Videos */
+
+        const videoFiles =
+            diaryVideos.files;
+
+
+        for (
+            let i = 0;
+            i < videoFiles.length;
+            i++
+        ) {
+
+            formData.append(
+                "videos",
+                videoFiles[i]
+            );
+
+        }
+
+
+
+        /* Save button */
+
+        const saveButton =
+            document.getElementById(
+                "save-diary-btn"
+            );
+
+
+        saveButton.disabled = true;
+
+
+        saveButton.innerHTML = `
+
+            <i
+                class="fa-solid fa-spinner fa-spin"
+            ></i>
+
+            Saving...
+
+        `;
+
+
+
+        try {
+
+
+            await Api.addDiary(
+                formData
+            );
+
+
+            showToast(
+                "Diary saved successfully 💙",
+                "success"
+            );
+
+
+            diaryForm.reset();
+
+
+            imagePreview.innerHTML = "";
+
+            videoPreview.innerHTML = "";
+
+
+            closeModal(
+                "diary-modal"
+            );
+
+
+            selectedMood = "happy";
+
+
+            loadDiary();
+
+
+        } catch (error) {
+
+
+            console.error(error);
+
+
+            showToast(
+                error.message,
+                "error"
+            );
+
+        } finally {
+
+
+            saveButton.disabled = false;
+
+
+            saveButton.innerHTML = `
+
+                <i
+                    class="fa-solid fa-floppy-disk"
+                ></i>
+
+                Save Entry
+
+            `;
+
+        }
+
+    }
+);
+
+
+
+/* =========================================
+   START
+========================================= */
+
+loadDiary();
+
+
+</script>
+
+
+</body>
+
+</html>
+

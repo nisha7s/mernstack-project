@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Expense — Dream Life Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell" id="app-shell">
+  <main class="main-content">
+    <div class="mobile-topbar">
+      <button class="hamburger" id="hamburger-btn"><i class="fa-solid fa-bars"></i></button>
+      <div class="auth-logo" style="font-size:1.1rem;"><i class="fa-solid fa-spa"></i> Dream Life</div>
+      <div style="width:42px;"></div>
+    </div>
+
+    <div class="topbar">
+      <div>
+        <h1>Expense</h1>
+        <p class="greet-sub">Keep an eye on your spending</p>
+      </div>
+      <button class="btn btn-primary" id="add-expense-btn"><i class="fa-solid fa-plus"></i> Add Expense</button>
+    </div>
+
+    <div class="tx-toolbar">
+      <div class="tx-filters">
+        <select class="input" id="filter-category">
+          <option value="">All Categories</option>
+          <option>Food</option><option>Travel</option><option>Shopping</option>
+          <option>Education</option><option>Medical</option><option>Bills</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tx-list" id="expense-list"></div>
+  </main>
+</div>
+
+<!-- Add/Edit Expense Modal -->
+<div class="modal-overlay" id="expense-modal">
+  <div class="modal-box glass">
+    <div class="modal-head">
+      <h2 id="expense-modal-title">Add Expense</h2>
+      <button class="modal-close" onclick="closeModal('expense-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="expense-form">
+      <input type="hidden" id="expense-id" />
+      <div class="field">
+        <label for="expense-amount">Amount (₹)</label>
+        <input class="input" type="number" id="expense-amount" min="0.01" step="0.01" required />
+      </div>
+      <div class="field">
+        <label for="expense-category">Category</label>
+        <select class="input" id="expense-category">
+          <option>Food</option><option>Travel</option><option>Shopping</option>
+          <option>Education</option><option>Medical</option><option>Bills</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="expense-date">Date</label>
+        <input class="input" type="date" id="expense-date" required />
+      </div>
+      <div class="field">
+        <label for="expense-desc">Description</label>
+        <textarea class="input" id="expense-desc" placeholder="Optional note..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary w-full" onclick="closeModal('expense-modal')">Cancel</button>
+        <button type="submit" class="btn btn-primary w-full">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  Auth.requireAuth();
+  mountAppShell("expense.html");
+
+  let allExpenses = [];
+
+  async function loadExpenses() {
+    try {
+      allExpenses = await Api.getExpenses();
+      renderExpenses();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
+  function renderExpenses() {
+    const filter = document.getElementById("filter-category").value;
+    const filtered = filter ? allExpenses.filter((e) => e.category === filter) : allExpenses;
+    const list = document.getElementById("expense-list");
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="card empty-state"><i class="fa-solid fa-wallet"></i><p>No expenses found. Tap "Add Expense" to log one!</p></div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map((tx) => `
+      <div class="card tx-item">
+        <div class="tx-left">
+          <div class="tx-icon" style="background:${CATEGORY_COLORS[tx.category] || '#c9b6f2'};">
+            <i class="fa-solid ${CATEGORY_ICONS[tx.category] || 'fa-circle'}"></i>
+          </div>
+          <div class="tx-info">
+            <h4>${tx.category}${tx.description ? " · " + tx.description : ""}</h4>
+            <p>${formatDate(tx.date)}</p>
+          </div>
+        </div>
+        <div class="flex gap-8" style="align-items:center;">
+          <div class="tx-amount expense">-${formatMoney(tx.amount)}</div>
+          <div class="tx-actions">
+            <button class="btn-icon" onclick='editExpense(${JSON.stringify(tx)})'><i class="fa-solid fa-pen"></i></button>
+            <button class="btn-icon" onclick="deleteExpense('${tx._id}')"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("filter-category").addEventListener("change", renderExpenses);
+
+  document.getElementById("add-expense-btn").addEventListener("click", () => {
+    document.getElementById("expense-form").reset();
+    document.getElementById("expense-id").value = "";
+    document.getElementById("expense-modal-title").textContent = "Add Expense";
+    document.getElementById("expense-date").value = todayISO();
+    openModal("expense-modal");
+  });
+
+  function editExpense(tx) {
+    document.getElementById("expense-id").value = tx._id;
+    document.getElementById("expense-amount").value = tx.amount;
+    document.getElementById("expense-category").value = tx.category;
+    document.getElementById("expense-date").value = tx.date.slice(0, 10);
+    document.getElementById("expense-desc").value = tx.description || "";
+    document.getElementById("expense-modal-title").textContent = "Edit Expense";
+    openModal("expense-modal");
+  }
+
+  async function deleteExpense(id) {
+    if (!confirm("Delete this expense entry?")) return;
+    try {
+      await Api.deleteExpense(id);
+      showToast("Expense deleted", "success");
+      loadExpenses();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
+  document.getElementById("expense-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("expense-id").value;
+    const payload = {
+      amount: Number(document.getElementById("expense-amount").value),
+      category: document.getElementById("expense-category").value,
+      date: document.getElementById("expense-date").value,
+      description: document.getElementById("expense-desc").value,
+    };
+    try {
+      if (id) {
+        await Api.updateExpense(id, payload);
+        showToast("Expense updated", "success");
+      } else {
+        await Api.addExpense(payload);
+        showToast("Expense added", "success");
+      }
+      closeModal("expense-modal");
+      loadExpenses();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  });
+
+  loadExpenses();
+</script>
+</body>
+</html>

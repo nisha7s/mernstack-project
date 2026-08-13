@@ -1,0 +1,10138 @@
+/* ==========================================================================
+   Dream Life Planner — Main Stylesheet
+   Design language: cute + premium glassmorphism, pastel palette
+   Palette:
+     --pink        #FFB3D1  (primary accent)
+     --pink-soft   #FFE3EF
+     --lavender    #D8C9F5
+     --lavender-soft #EFE6FC
+     --sky         #BFE3F9
+     --sky-soft    #E4F4FD
+     --white       #FFFFFF
+     --ink         #4B3A66  (headings)
+     --ink-soft    #8579A0  (muted text)
+   ========================================================================== */
+
+/*=========================================*
+* ❄️🌙 DARK DISNEY FROZEN - ICE NIGHT THEME
+*=========================================*/
+
+:root {
+
+    /* ===== DARK FROZEN COLORS ===== */
+
+    --pink: #8BE9FF;
+    --pink-deep: #38CFFF;
+    --pink-soft: #BDF5FF;
+
+    --lavender: #A7B9FF;
+    --lavender-deep: #7189FF;
+    --lavender-soft: #D4D9FF;
+
+    --sky: #07152F;
+    --sky-deep: #0A2852;
+    --sky-soft: #164A78;
+
+    /* IMPORTANT: White should actually be LIGHT */
+    --white: #F5FCFF;
+
+    /* Dark readable text */
+    --ink: #EAFBFF;
+    --ink-soft: #B8D7E8;
+
+    --success: #72F5C2;
+    --danger: #FF7198;
+    --warning: #FFD86B;
+
+    /* ===== GLASS BOXES ===== */
+
+    --radius-lg: 34px;
+    --radius-md: 26px;
+    --radius-sm: 18px;
+
+    --shadow-soft:
+        0 12px 35px rgba(0, 210, 255, .18),
+        0 0 25px rgba(120, 220, 255, .10);
+
+    --shadow-lift:
+        0 25px 60px rgba(0, 180, 255, .30),
+        0 0 45px rgba(120, 220, 255, .18);
+
+    --glass-bg:
+        rgba(5, 25, 55, .62);
+
+    --glass-border:
+        rgba(160, 235, 255, .42);
+
+    --font-display:
+        "Quicksand",
+        "Poppins",
+        sans-serif;
+
+    --font-body:
+        "Poppins",
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/*=========================================*
+* RESET
+*=========================================*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(2, 10, 28, 0.65),
+            rgba(5, 25, 55, 0.55),
+            rgba(10, 42, 75, 0.60)
+        ),
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVDzJWD4ZypQdJfljd4iPqef6HXDShBWr3HLsbnIK91w&s=10");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+/*=========================================*
+* 🌌 DARK FROZEN SKY
+*=========================================*/
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: -2;
+
+    background:
+
+        /* Moon glow */
+        radial-gradient(
+            circle at 78% 18%,
+            rgba(190, 245, 255, .20),
+            transparent 13%
+        ),
+
+        /* Blue magical glow */
+        radial-gradient(
+            circle at 15% 35%,
+            rgba(40, 180, 255, .14),
+            transparent 30%
+        ),
+
+        /* Purple frozen glow */
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(110, 100, 255, .12),
+            transparent 28%
+        ),
+
+        /* Dark overlay */
+        linear-gradient(
+            180deg,
+            rgba(1, 8, 24, .60),
+            rgba(3, 17, 40, .72)
+        );
+
+    animation: frozenSky 16s ease-in-out infinite alternate;
+}
+
+
+/*=========================================*
+* ☁️ ANIMATED FROZEN CLOUDS
+*=========================================*/
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 160%;
+    height: 220px;
+
+    left: -30%;
+    bottom: 8%;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    opacity: .28;
+
+    background:
+
+        radial-gradient(
+            ellipse at 20% 50%,
+            rgba(170, 225, 255, .20) 0%,
+            transparent 42%
+        ),
+
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(210, 240, 255, .18) 0%,
+            transparent 40%
+        ),
+
+        radial-gradient(
+            ellipse at 80% 55%,
+            rgba(130, 200, 255, .18) 0%,
+            transparent 42%
+        );
+
+    filter: blur(25px);
+
+    animation:
+        cloudMove 22s ease-in-out infinite alternate,
+        cloudFloat 8s ease-in-out infinite;
+}
+
+
+/*=========================================*
+* ✨ FROZEN GLITTER PARTICLES
+*=========================================*/
+
+.frozen-glitter {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+    overflow: hidden;
+}
+
+.frozen-glitter::before,
+.frozen-glitter::after {
+
+    content: "✦  ✧  ❄  ✦  ·  ❅  ✧  ❄  ·  ✦  ❅";
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    color: rgba(220, 250, 255, .75);
+
+    font-size: 18px;
+
+    letter-spacing: 45px;
+
+    line-height: 85px;
+
+    text-shadow:
+        0 0 5px #BDF5FF,
+        0 0 12px #4FDFFF,
+        0 0 25px rgba(100, 220, 255, .8);
+
+    animation: glitterMove 18s linear infinite;
+}
+
+.frozen-glitter::after {
+
+    font-size: 11px;
+
+    opacity: .55;
+
+    letter-spacing: 65px;
+
+    animation:
+        glitterMoveReverse 25s linear infinite;
+}
+
+
+/*=========================================*
+* 💎 FROZEN GLASS BOX
+*=========================================*/
+
+.glass-box {
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(18, 55, 90, .72),
+            rgba(5, 22, 48, .78)
+        );
+
+    border: 1px solid var(--glass-border);
+
+    border-radius: var(--radius-md);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, .45),
+        0 0 25px rgba(70, 210, 255, .15),
+        inset 0 1px 0 rgba(255, 255, 255, .16);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+
+/* Ice shine on boxes */
+
+.glass-box::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 20%,
+            rgba(190, 245, 255, .12) 45%,
+            transparent 70%
+        );
+
+    transform: translateX(-100%);
+
+    animation: iceShine 6s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+/* Box hover */
+
+.glass-box:hover {
+
+    transform: translateY(-7px);
+
+    border-color: rgba(150, 240, 255, .75);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, .55),
+        0 0 35px rgba(70, 220, 255, .28),
+        inset 0 0 25px rgba(120, 220, 255, .08);
+}
+
+
+/*=========================================*
+* ✨ CLEAR & STYLISH TEXT
+*=========================================*/
+
+h1,
+h2,
+h3,
+h4 {
+
+    font-family: var(--font-display);
+
+    color: #F3FDFF;
+
+    font-weight: 800;
+
+    letter-spacing: .5px;
+
+    text-shadow:
+        0 2px 4px rgba(0, 0, 0, .75),
+        0 0 12px rgba(120, 225, 255, .45);
+}
+
+
+h1 {
+
+    color: #EFFFFF;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, .85),
+        0 0 8px #9CEFFF,
+        0 0 20px rgba(70, 210, 255, .65);
+
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+
+p,
+span,
+label,
+li {
+
+    color: #E5F7FF;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, .75);
+}
+
+
+small {
+
+    color: #B9DCEC;
+}
+
+
+/*=========================================*
+* 🔷 BUTTONS
+*=========================================*/
+
+button {
+
+    font-family: var(--font-body);
+
+    color: #03162D;
+
+    font-weight: 700;
+
+    background:
+        linear-gradient(
+            135deg,
+            #C9F8FF,
+            #68DFFF,
+            #9FAAFF
+        );
+
+    border: 1px solid rgba(220, 250, 255, .7);
+
+    border-radius: var(--radius-sm);
+
+    box-shadow:
+        0 8px 25px rgba(0, 200, 255, .25),
+        0 0 18px rgba(120, 230, 255, .20);
+
+    transition: .3s ease;
+}
+
+button:hover {
+
+    transform: translateY(-3px) scale(1.02);
+
+    box-shadow:
+        0 12px 35px rgba(0, 210, 255, .38),
+        0 0 30px rgba(140, 235, 255, .35);
+}
+
+
+/*=========================================*
+* ❄️ INPUTS
+*=========================================*/
+
+input,
+textarea,
+select {
+
+    color: #F1FCFF;
+
+    background:
+        rgba(2, 18, 40, .72);
+
+    border: 1px solid rgba(130, 220, 255, .35);
+
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    box-shadow:
+        inset 0 0 15px rgba(0, 0, 0, .25);
+
+    transition: .3s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+
+    color: #8FB6C9;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+
+    border-color: #7BE8FF;
+
+    box-shadow:
+        0 0 0 3px rgba(80, 215, 255, .12),
+        0 0 25px rgba(70, 215, 255, .25);
+}
+
+
+/*=========================================*
+* 🌙 FROZEN ANIMATIONS
+*=========================================*/
+
+@keyframes frozenSky {
+
+    0% {
+        transform: scale(1);
+        opacity: .75;
+    }
+
+    50% {
+        transform: scale(1.03);
+        opacity: .95;
+    }
+
+    100% {
+        transform: scale(1.06);
+        opacity: .80;
+    }
+}
+
+
+@keyframes cloudMove {
+
+    0% {
+        transform: translateX(-5%) scale(1);
+    }
+
+    50% {
+        transform: translateX(8%) scale(1.05);
+    }
+
+    100% {
+        transform: translateX(-2%) scale(1.02);
+    }
+}
+
+
+@keyframes cloudFloat {
+
+    0%,
+    100% {
+        margin-bottom: 0;
+    }
+
+    50% {
+        margin-bottom: 18px;
+    }
+}
+
+
+@keyframes glitterMove {
+
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    80% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+@keyframes glitterMoveReverse {
+
+    0% {
+        transform: translateY(120vh) translateX(10%);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .6;
+    }
+
+    100% {
+        transform: translateY(-120vh) translateX(-10%);
+        opacity: 0;
+    }
+}
+
+
+@keyframes iceShine {
+
+    0% {
+        transform: translateX(-120%);
+    }
+
+    45%,
+    100% {
+        transform: translateX(120%);
+    }
+}
+
+
+@keyframes titleGlow {
+
+    0% {
+        text-shadow:
+            0 2px 5px rgba(0, 0, 0, .85),
+            0 0 8px #9CEFFF,
+            0 0 15px rgba(70, 210, 255, .4);
+    }
+
+    100% {
+        text-shadow:
+            0 2px 5px rgba(0, 0, 0, .85),
+            0 0 12px #BDF7FF,
+            0 0 30px rgba(70, 220, 255, .75);
+    }
+}
+
+*=========================================*
+* ❄️✨ DARK FROZEN SNOW
+*=========================================*/
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    background-image:
+
+        /* Big glowing snow */
+        radial-gradient(
+            circle,
+            rgba(235, 252, 255, .95) 0,
+            rgba(150, 235, 255, .55) 2px,
+            transparent 4px
+        ),
+
+        /* Medium snow */
+        radial-gradient(
+            circle,
+            rgba(210, 248, 255, .85) 0,
+            rgba(100, 220, 255, .40) 1.5px,
+            transparent 3px
+        ),
+
+        /* Tiny glitter */
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, .9) 0,
+            transparent 2px
+        ),
+
+        /* Frozen crystal sparkle */
+        radial-gradient(
+            circle,
+            rgba(130, 225, 255, .7) 0,
+            transparent 3px
+        );
+
+    background-size:
+        180px 180px,
+        240px 240px,
+        110px 110px,
+        320px 320px;
+
+    background-position:
+        0 0,
+        40px 80px,
+        20px 20px,
+        100px 150px;
+
+    animation:
+        snowFall 24s linear infinite;
+
+    opacity: .75;
+
+    filter:
+        drop-shadow(0 0 4px rgba(130, 235, 255, .7));
+}
+
+
+/*=========================================*
+* ❄️ SNOW FALL ANIMATION
+*=========================================*/
+
+@keyframes snowFall {
+
+    0% {
+
+        background-position:
+            0 0,
+            40px 80px,
+            20px 20px,
+            100px 150px;
+    }
+
+    50% {
+
+        background-position:
+            80px 500px,
+            -80px 600px,
+            60px 450px,
+            -60px 700px;
+    }
+
+    100% {
+
+        background-position:
+            0 1100px,
+            120px 1300px,
+            -80px 1000px,
+            -120px 1500px;
+    }
+}
+```css
+/*=========================================*
+* 🌌 SKY ANIMATION
+*=========================================*/
+
+@keyframes skyMove {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+
+/*=========================================*
+* ❄️✨ FROZEN TEXT
+*=========================================*/
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+
+    font-family: var(--font-display);
+
+    font-weight: 800;
+
+    color: #F2FDFF;
+
+    letter-spacing: .4px;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, .85),
+        0 0 8px rgba(130, 235, 255, .75),
+        0 0 20px rgba(50, 200, 255, .45);
+
+    animation: frozenTextGlow 3.5s ease-in-out infinite alternate;
+}
+
+
+/*=========================================*
+* 📝 BODY TEXT
+*=========================================*/
+
+p {
+
+    color: #D8F4FF;
+
+    font-weight: 500;
+
+    line-height: 1.7;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, .75);
+}
+
+
+/*=========================================*
+* ✨ SPAN
+*=========================================*/
+
+span {
+
+    color: #E5FAFF;
+
+    text-shadow:
+        0 0 6px rgba(110, 225, 255, .25);
+}
+
+
+/*=========================================*
+* 🏷️ LABEL
+*=========================================*/
+
+label {
+
+    color: #D9F7FF;
+
+    font-weight: 600;
+
+    text-shadow:
+        0 1px 4px rgba(0, 0, 0, .8);
+}
+
+
+/*=========================================*
+* 🔹 SMALL TEXT
+*=========================================*/
+
+small {
+
+    color: #A9D7EA;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, .7);
+}
+
+
+/*=========================================*
+* 🔗 LINKS
+*=========================================*/
+
+a {
+
+    text-decoration: none;
+
+    color: #8DEBFF;
+
+    font-weight: 600;
+
+    text-shadow:
+        0 0 8px rgba(70, 220, 255, .35);
+
+    transition: .3s ease;
+}
+
+
+a:hover {
+
+    color: #FFFFFF;
+
+    text-shadow:
+        0 0 8px #B9F5FF,
+        0 0 20px #45DFFF,
+        0 0 35px rgba(60, 210, 255, .65);
+}
+
+
+/*=========================================*
+* 📋 LIST
+*=========================================*/
+
+ul {
+
+    list-style: none;
+}
+
+
+/*=========================================*
+* 🖼️ IMAGE
+*=========================================*/
+
+img {
+
+    display: block;
+
+    max-width: 100%;
+}
+
+
+/*=========================================*
+* 🔘 BUTTON
+*=========================================*/
+
+button {
+
+    font-family: var(--font-body);
+
+    cursor: pointer;
+}
+
+
+/*=========================================*
+* ❄️ TEXT SELECTION
+*=========================================*/
+
+::selection {
+
+    background: #39CFFF;
+
+    color: #03152C;
+
+    text-shadow: none;
+}
+
+
+/*=========================================*
+* 💎 DARK FROZEN GLASS PANEL
+*=========================================*/
+
+.glass {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(8, 32, 65, .78),
+            rgba(5, 18, 42, .72)
+        ),
+
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(90, 220, 255, .12),
+            transparent 35%
+        );
+
+    backdrop-filter: blur(25px);
+
+    -webkit-backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(135, 230, 255, .38);
+
+    border-radius: 32px;
+
+    box-shadow:
+
+        0 20px 50px rgba(0, 0, 0, .48),
+
+        0 0 25px rgba(50, 200, 255, .15),
+
+        inset 0 1px 1px rgba(220, 250, 255, .25),
+
+        inset 0 -1px 15px rgba(30, 150, 220, .08);
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+
+/*=========================================*
+* ✨ ICE SHINE
+*=========================================*/
+
+.glass::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+
+        linear-gradient(
+            105deg,
+            transparent,
+            rgba(210, 250, 255, .16),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    animation: glassShine 7s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+/*=========================================*
+* ❄️ CRYSTAL BORDER GLOW
+*=========================================*/
+
+.glass::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: inherit;
+
+    pointer-events: none;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(170, 245, 255, .18),
+            transparent 25%,
+            transparent 70%,
+            rgba(100, 190, 255, .12)
+        );
+
+    opacity: .7;
+}
+
+
+/*=========================================*
+* 💎 GLASS HOVER
+*=========================================*/
+
+.glass:hover {
+
+    transform: translateY(-6px);
+
+    border-color: rgba(160, 240, 255, .68);
+
+    box-shadow:
+
+        0 28px 65px rgba(0, 0, 0, .58),
+
+        0 0 35px rgba(60, 215, 255, .28),
+
+        0 0 70px rgba(80, 190, 255, .12),
+
+        inset 0 1px 2px rgba(240, 255, 255, .32);
+}
+
+
+/*=========================================*
+* ✨ TEXT GLOW ANIMATION
+*=========================================*/
+
+@keyframes frozenTextGlow {
+
+    0% {
+
+        text-shadow:
+            0 2px 5px rgba(0, 0, 0, .85),
+            0 0 7px rgba(130, 235, 255, .55),
+            0 0 15px rgba(50, 200, 255, .25);
+    }
+
+    100% {
+
+        text-shadow:
+            0 2px 5px rgba(0, 0, 0, .9),
+            0 0 10px rgba(190, 250, 255, .9),
+            0 0 25px rgba(50, 210, 255, .65);
+    }
+}
+
+
+/*=========================================*
+* ✨ GLASS LIGHT ANIMATION
+*=========================================*/
+
+@keyframes glassShine {
+
+    0% {
+        left: -120%;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    45% {
+        left: 140%;
+        opacity: .8;
+    }
+
+    100% {
+        left: 140%;
+        opacity: 0;
+    }
+}
+```
+
+```css
+/*=========================================*
+* 💎❄️ DARK FROZEN PREMIUM CARD
+*=========================================*/
+
+.card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 26px;
+
+    border-radius: 28px;
+
+    /* Dark Frozen Glass */
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(13, 48, 82, .82),
+            rgba(3, 18, 43, .78)
+        ),
+
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(100, 225, 255, .16),
+            transparent 35%
+        );
+
+    backdrop-filter: blur(26px);
+
+    -webkit-backdrop-filter: blur(26px);
+
+    /* Ice border */
+
+    border: 1px solid rgba(130, 225, 255, .38);
+
+    box-shadow:
+
+        0 20px 45px rgba(0, 0, 0, .48),
+
+        0 0 25px rgba(40, 200, 255, .13),
+
+        inset 0 1px 1px rgba(220, 250, 255, .22),
+
+        inset 0 -10px 25px rgba(0, 130, 210, .06);
+
+    transition:
+        transform .45s ease,
+        border-color .45s ease,
+        box-shadow .45s ease;
+}
+
+
+/*=========================================*
+* ✨ CRYSTAL SHINE
+*=========================================*/
+
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -220%;
+
+    left: -65%;
+
+    width: 60%;
+
+    height: 500%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(220, 250, 255, .22),
+            rgba(255, 255, 255, .42),
+            rgba(150, 235, 255, .20),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    transition: 1.2s ease;
+
+    pointer-events: none;
+}
+
+
+/*=========================================*
+* ❄️ ICE BORDER
+*=========================================*/
+
+.card::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 28px;
+
+    border: 1px solid rgba(150, 235, 255, .16);
+
+    pointer-events: none;
+
+    transition: .45s ease;
+
+    box-shadow:
+        inset 0 0 0 rgba(100, 220, 255, 0);
+}
+
+
+/*=========================================*
+* 💎 CARD HOVER
+*=========================================*/
+
+.card:hover {
+
+    transform:
+        translateY(-10px)
+        scale(1.02);
+
+    border-color: rgba(150, 240, 255, .78);
+
+    box-shadow:
+
+        0 30px 65px rgba(0, 0, 0, .60),
+
+        0 0 30px rgba(70, 215, 255, .28),
+
+        0 0 65px rgba(80, 180, 255, .12),
+
+        inset 0 1px 2px rgba(230, 255, 255, .30);
+}
+
+
+/*=========================================*
+* ✨ SHINE ON HOVER
+*=========================================*/
+
+.card:hover::before {
+
+    left: 160%;
+}
+
+
+/*=========================================*
+* ❄️ GLOWING ICE BORDER ON HOVER
+*=========================================*/
+
+.card:hover::after {
+
+    border-color: rgba(160, 242, 255, .72);
+
+    box-shadow:
+
+        inset 0 0 25px rgba(120, 225, 255, .16),
+
+        0 0 25px rgba(120, 225, 255, .25),
+
+        0 0 45px rgba(60, 200, 255, .10);
+}
+
+
+/*=========================================*
+* 🌙 FLOATING CARD
+*=========================================*/
+
+.card {
+
+    animation:
+        iceFloat 6s ease-in-out infinite;
+}
+
+
+/*=========================================*
+* ❄️ FLOAT ANIMATION
+*=========================================*/
+
+@keyframes iceFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-6px);
+    }
+}
+
+
+/*=========================================*
+* ❄️✨ FROZEN PREMIUM BUTTON
+*=========================================*/
+
+.btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 28px;
+
+    border: 1px solid rgba(180, 245, 255, .55);
+
+    border-radius: 50px;
+
+    font-family: var(--font-body);
+
+    font-size: .95rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+
+    text-decoration: none;
+
+    /* Frozen Crystal */
+
+    color: #03182D;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #D9FAFF,
+            #76E4FF,
+            #9EAFFF
+        );
+
+    box-shadow:
+
+        0 8px 25px rgba(30, 200, 255, .24),
+
+        0 0 18px rgba(120, 230, 255, .18),
+
+        inset 0 1px rgba(255, 255, 255, .8);
+}
+
+
+/*=========================================*
+* ✨ BUTTON CRYSTAL SHINE
+*=========================================*/
+
+.btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -180%;
+
+    left: -50%;
+
+    width: 60%;
+
+    height: 420%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, .75),
+            rgba(220, 250, 255, .45),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    transition: 1s ease;
+
+    pointer-events: none;
+}
+
+
+/*=========================================*
+* ✨ BUTTON HOVER
+*=========================================*/
+
+.btn:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+
+    border-color: rgba(220, 252, 255, .95);
+
+    box-shadow:
+
+        0 12px 35px rgba(30, 210, 255, .38),
+
+        0 0 25px rgba(130, 235, 255, .32),
+
+        0 0 45px rgba(80, 200, 255, .15);
+}
+
+
+/*=========================================*
+* ✨ BUTTON SHINE
+*=========================================*/
+
+.btn:hover::before {
+
+    left: 150%;
+}
+
+
+/*=========================================*
+* 💎 BUTTON ACTIVE
+*=========================================*/
+
+.btn:active {
+
+    transform:
+        scale(.95);
+
+    box-shadow:
+        0 5px 15px rgba(0, 180, 255, .25);
+}
+```
+
+```css
+/*==============================*
+* ❄️ PRIMARY FROZEN BUTTON
+*==============================*/
+
+.btn-primary {
+
+    color: #03182D;
+
+    background:
+        linear-gradient(
+            135deg,
+            #D9FAFF,
+            #70E4FF,
+            #4D9CFF
+        );
+
+    border: 1px solid rgba(210, 250, 255, .75);
+
+    box-shadow:
+
+        0 12px 30px rgba(0, 180, 255, .30),
+
+        0 0 20px rgba(100, 225, 255, .16),
+
+        inset 0 1px rgba(255, 255, 255, .8);
+}
+
+
+.btn-primary:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+
+    box-shadow:
+
+        0 18px 40px rgba(0, 190, 255, .42),
+
+        0 0 30px rgba(120, 230, 255, .30),
+
+        0 0 55px rgba(70, 180, 255, .12);
+}
+
+
+/*==============================*
+* ❄️ SECONDARY
+*==============================*/
+
+.btn-secondary {
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(25, 75, 115, .68),
+            rgba(5, 28, 58, .72)
+        );
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(140, 230, 255, .38);
+
+    color: #E9FAFF;
+
+    box-shadow:
+
+        0 10px 25px rgba(0, 0, 0, .30),
+
+        0 0 18px rgba(80, 210, 255, .12),
+
+        inset 0 1px rgba(220, 250, 255, .15);
+}
+
+
+.btn-secondary:hover {
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(45, 110, 155, .75),
+            rgba(10, 45, 80, .80)
+        );
+
+    border-color: rgba(160, 240, 255, .70);
+
+    color: #FFFFFF;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+
+        0 16px 32px rgba(0, 0, 0, .42),
+
+        0 0 28px rgba(80, 215, 255, .22);
+}
+
+
+/*==============================*
+* 👻 FROZEN GHOST
+*==============================*/
+
+.btn-ghost {
+
+    background: transparent;
+
+    color: #DDF8FF;
+
+    border: 1px solid rgba(135, 225, 255, .45);
+
+    box-shadow:
+        0 0 15px rgba(80, 210, 255, .08);
+}
+
+
+.btn-ghost:hover {
+
+    background:
+        rgba(100, 220, 255, .10);
+
+    color: #FFFFFF;
+
+    border-color: #8DEBFF;
+
+    box-shadow:
+        0 0 22px rgba(100, 225, 255, .25);
+
+    transform: translateY(-3px);
+}
+
+
+/*==============================*
+* 💗 DANGER / FROZEN ROSE
+*==============================*/
+
+.btn-danger {
+
+    background:
+        linear-gradient(
+            135deg,
+            #FFB4D0,
+            #FF7198,
+            #E94F78
+        );
+
+    color: #3B0A1B;
+
+    border: 1px solid rgba(255, 210, 225, .55);
+
+    box-shadow:
+
+        0 12px 30px rgba(255, 80, 135, .28),
+
+        0 0 20px rgba(255, 100, 160, .12);
+}
+
+
+.btn-danger:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+
+        0 18px 35px rgba(255, 80, 135, .42),
+
+        0 0 30px rgba(255, 120, 170, .22);
+}
+
+
+/*==============================*
+* ❄️ ICON BUTTON
+*==============================*/
+
+.btn-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 50%;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(35, 100, 145, .65),
+            rgba(5, 25, 55, .78)
+        );
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(135, 230, 255, .40);
+
+    color: #BDF5FF;
+
+    transition: .4s;
+
+    box-shadow:
+
+        0 10px 20px rgba(0, 0, 0, .30),
+
+        0 0 15px rgba(80, 210, 255, .12);
+}
+
+
+.btn-icon:hover {
+
+    transform:
+        rotate(12deg)
+        scale(1.12);
+
+    background:
+        linear-gradient(
+            135deg,
+            #39BFEA,
+            #536FFF
+        );
+
+    color: #FFFFFF;
+
+    border-color: #BDF7FF;
+
+    box-shadow:
+
+        0 0 22px rgba(100, 225, 255, .65),
+
+        0 0 40px rgba(70, 180, 255, .25);
+}
+
+
+/*==============================*
+* 🔹 SMALL BUTTON
+*==============================*/
+
+.btn-sm {
+
+    padding: 10px 18px;
+
+    font-size: .82rem;
+}
+
+
+/*==============================*
+* 📐 BLOCK BUTTON
+*==============================*/
+
+.btn-block {
+
+    width: 100%;
+}
+
+
+/*==============================*
+* 🚫 DISABLED BUTTON
+*==============================*/
+
+.btn:disabled {
+
+    opacity: .45;
+
+    cursor: not-allowed;
+
+    transform: none !important;
+
+    box-shadow: none;
+}
+
+
+/*==============================*
+* ✨ BUTTON FLOAT
+*==============================*/
+
+@keyframes buttonFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+
+.btn-primary {
+
+    animation:
+        buttonFloat 4s ease-in-out infinite;
+}
+
+
+/*=========================================*
+* ❄️ FROZEN FORM ELEMENTS
+*=========================================*/
+
+.field {
+
+    margin-bottom: 22px;
+}
+
+
+/*=========================================*
+* 🏷️ FORM LABEL
+*=========================================*/
+
+.field label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: .9rem;
+
+    font-weight: 600;
+
+    color: #DDF8FF;
+
+    letter-spacing: .4px;
+
+    text-shadow:
+        0 1px 4px rgba(0, 0, 0, .75),
+        0 0 8px rgba(100, 220, 255, .25);
+}
+
+
+/*=========================================*
+* 💎 DARK FROZEN INPUT
+*=========================================*/
+
+.input,
+select.input,
+textarea.input {
+
+    width: 100%;
+
+    padding: 15px 18px;
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(135, 225, 255, .32);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(12, 48, 78, .72),
+            rgba(3, 20, 45, .78)
+        );
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+
+    color: #F0FCFF;
+
+    font-size: .95rem;
+
+    font-family: var(--font-body);
+
+    outline: none;
+
+    transition: all .35s ease;
+
+    box-shadow:
+
+        inset 0 1px rgba(230, 250, 255, .12),
+
+        inset 0 -8px 20px rgba(0, 100, 170, .05),
+
+        0 8px 20px rgba(0, 0, 0, .22);
+}
+
+
+/*=========================================*
+* ✨ PLACEHOLDER
+*=========================================*/
+
+.input::placeholder,
+textarea.input::placeholder {
+
+    color: #91BFD3;
+
+    opacity: .85;
+}
+
+
+/*=========================================*
+* ❄️ INPUT FOCUS
+*=========================================*/
+
+.input:focus,
+select.input:focus,
+textarea.input:focus {
+
+    border-color: #7DE6FF;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(18, 65, 100, .82),
+            rgba(5, 28, 58, .86)
+        );
+
+    box-shadow:
+
+        0 0 0 4px rgba(125, 230, 255, .12),
+
+        0 0 20px rgba(125, 230, 255, .32),
+
+        inset 0 0 15px rgba(100, 220, 255, .06);
+
+    transform: translateY(-2px);
+}
+
+
+/*=========================================*
+* 💎 INPUT HOVER
+*=========================================*/
+
+.input:hover,
+select.input:hover,
+textarea.input:hover {
+
+    border-color: rgba(155, 238, 255, .70);
+
+    box-shadow:
+
+        0 0 15px rgba(100, 220, 255, .15),
+
+        inset 0 1px rgba(255, 255, 255, .12);
+}
+
+
+/*=========================================*
+* 📝 TEXTAREA
+*=========================================*/
+
+textarea.input {
+
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+
+/*=========================================*
+* 🔹 INPUT ICON
+*=========================================*/
+
+.input-icon-wrap {
+
+    position: relative;
+}
+
+
+.input-icon-wrap i {
+
+    position: absolute;
+
+    left: 18px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #73DFFF;
+
+    font-size: 16px;
+
+    transition: .35s;
+
+    text-shadow:
+        0 0 8px rgba(90, 220, 255, .45);
+}
+
+
+.input-icon-wrap .input {
+
+    padding-left: 50px;
+}
+
+
+.input-icon-wrap:hover i {
+
+    color: #FFFFFF;
+
+    transform:
+        translateY(-50%)
+        scale(1.15);
+
+    text-shadow:
+        0 0 12px #7DE6FF,
+        0 0 22px rgba(70, 210, 255, .55);
+}
+
+
+/*=========================================*
+* 🚫 DISABLED INPUT
+*=========================================*/
+
+.input:disabled,
+select.input:disabled,
+textarea.input:disabled {
+
+    opacity: .45;
+
+    cursor: not-allowed;
+
+    background:
+        rgba(3, 15, 30, .60);
+}
+
+
+/*=========================================*
+* ✨ INPUT ICE GLOW
+*=========================================*/
+
+.input,
+textarea.input {
+
+    animation:
+        iceGlow 5s ease-in-out infinite;
+}
+
+
+/*=========================================*
+* ❄️ ICE GLOW ANIMATION
+*=========================================*/
+
+@keyframes iceGlow {
+
+    0%,
+    100% {
+
+        box-shadow:
+            0 0 10px rgba(120, 220, 255, .08);
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 18px rgba(120, 220, 255, .20);
+    }
+}
+
+
+```css id="4xk7qp"
+/*=========================================*
+* ❄️🌙 DARK FROZEN AUTH PAGE
+*=========================================*/
+
+.auth-wrap {
+
+    min-height: 100vh;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 30px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+
+/*=========================================*
+* 🌌 FLOATING AURORA GLOW - LEFT
+*=========================================*/
+
+.auth-wrap::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 650px;
+
+    height: 650px;
+
+    top: -180px;
+
+    left: -180px;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(70, 215, 255, .20),
+            rgba(40, 120, 220, .08) 40%,
+            transparent 70%
+        );
+
+    filter: blur(5px);
+
+    animation:
+        floatGlow 10s ease-in-out infinite;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/*=========================================*
+* 🌌 FLOATING AURORA GLOW - RIGHT
+*=========================================*/
+
+.auth-wrap::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 600px;
+
+    height: 600px;
+
+    right: -160px;
+
+    bottom: -180px;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(110, 120, 255, .18),
+            rgba(60, 190, 255, .07) 42%,
+            transparent 70%
+        );
+
+    filter: blur(8px);
+
+    animation:
+        floatGlow 12s ease-in-out infinite reverse;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/*=========================================*
+* ✨ FLOATING GLOW ANIMATION
+*=========================================*/
+
+@keyframes floatGlow {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        opacity: .75;
+    }
+
+    50% {
+
+        transform:
+            translateY(-35px)
+            scale(1.08);
+
+        opacity: 1;
+    }
+}
+
+
+/*=========================================*
+* 💎 DARK FROZEN AUTH CARD
+*=========================================*/
+
+.auth-card {
+
+    width: 100%;
+
+    max-width: 450px;
+
+    padding: 45px 38px;
+
+    border-radius: 35px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(12, 48, 82, .82),
+            rgba(3, 18, 42, .88)
+        ),
+
+        radial-gradient(
+            circle at 15% 5%,
+            rgba(110, 230, 255, .15),
+            transparent 35%
+        );
+
+    backdrop-filter: blur(30px);
+
+    -webkit-backdrop-filter: blur(30px);
+
+    border: 1px solid rgba(145, 232, 255, .42);
+
+    box-shadow:
+
+        0 25px 65px rgba(0, 0, 0, .60),
+
+        0 0 35px rgba(60, 210, 255, .18),
+
+        0 0 80px rgba(50, 150, 255, .08),
+
+        inset 0 1px 2px rgba(230, 255, 255, .25),
+
+        inset 0 -15px 30px rgba(0, 100, 180, .08);
+
+    text-align: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    animation:
+        cardPop .8s ease;
+}
+
+
+/*=========================================*
+* ✨ AUTH CARD ICE SHINE
+*=========================================*/
+
+.auth-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -100%;
+
+    left: -80%;
+
+    width: 60%;
+
+    height: 300%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(220, 250, 255, .16),
+            rgba(255, 255, 255, .30),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    animation:
+        authShine 7s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+/*=========================================*
+* ❄️ AUTH CARD BORDER
+*=========================================*/
+
+.auth-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 35px;
+
+    border: 1px solid rgba(170, 240, 255, .12);
+
+    box-shadow:
+        inset 0 0 25px rgba(80, 210, 255, .06);
+
+    pointer-events: none;
+}
+
+
+/*=========================================*
+* ✨ AUTH SHINE ANIMATION
+*=========================================*/
+
+@keyframes authShine {
+
+    0% {
+
+        left: -100%;
+
+        opacity: 0;
+    }
+
+    20% {
+
+        opacity: 1;
+    }
+
+    50% {
+
+        left: 150%;
+
+        opacity: .8;
+    }
+
+    100% {
+
+        left: 150%;
+
+        opacity: 0;
+    }
+}
+
+
+/*=========================================*
+* 🎬 AUTH CARD POP
+*=========================================*/
+
+@keyframes cardPop {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(40px)
+            scale(.95);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/*=========================================*
+* ❄️ AUTH LOGO
+*=========================================*/
+
+.auth-logo {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 10px;
+
+    font-family: var(--font-display);
+
+    font-size: 2rem;
+
+    font-weight: 800;
+
+    color: #F1FDFF;
+
+    letter-spacing: .5px;
+
+    text-shadow:
+
+        0 2px 5px rgba(0, 0, 0, .85),
+
+        0 0 10px rgba(150, 240, 255, .80),
+
+        0 0 25px rgba(60, 210, 255, .45);
+}
+
+
+/*=========================================*
+* ❄️ LOGO ICON
+*=========================================*/
+
+.auth-logo i {
+
+    color: #9CEFFF;
+
+    text-shadow:
+
+        0 0 8px #7DE6FF,
+
+        0 0 20px rgba(70, 220, 255, .75);
+
+    animation:
+        logoFloat 3s ease-in-out infinite;
+}
+
+
+@keyframes logoFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-8px)
+            rotate(4deg);
+    }
+}
+
+
+/*=========================================*
+* 📝 AUTH SUBTITLE
+*=========================================*/
+
+.auth-sub {
+
+    color: #B8DCEC;
+
+    font-size: .95rem;
+
+    margin-bottom: 30px;
+
+    text-shadow:
+        0 1px 4px rgba(0, 0, 0, .75);
+}
+
+
+/*=========================================*
+* 📋 AUTH FORM
+*=========================================*/
+
+.auth-form {
+
+    text-align: left;
+}
+
+
+/*=========================================*
+* 💎 AUTH INPUT
+*=========================================*/
+
+.auth-form input {
+
+    width: 100%;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(15, 58, 90, .68),
+            rgba(3, 22, 48, .78)
+        );
+
+    border: 1px solid rgba(135, 225, 255, .35);
+
+    border-radius: 18px;
+
+    color: #F1FCFF;
+
+    padding: 14px 16px;
+
+    font-family: var(--font-body);
+
+    outline: none;
+
+    transition: .35s;
+
+    box-shadow:
+
+        inset 0 1px rgba(255, 255, 255, .10),
+
+        0 8px 20px rgba(0, 0, 0, .20);
+}
+
+
+.auth-form input::placeholder {
+
+    color: #8DB9CD;
+}
+
+
+.auth-form input:focus {
+
+    border-color: #7CE8FF;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(20, 75, 110, .78),
+            rgba(4, 27, 55, .82)
+        );
+
+    box-shadow:
+
+        0 0 0 3px rgba(124, 232, 255, .10),
+
+        0 0 20px rgba(124, 232, 255, .38),
+
+        inset 0 0 15px rgba(100, 220, 255, .06);
+
+    transform: translateY(-2px);
+}
+
+
+/*=========================================*
+* ❄️ AUTH BUTTON
+*=========================================*/
+
+.auth-form button {
+
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 15px;
+
+    border: 1px solid rgba(220, 250, 255, .60);
+
+    border-radius: 20px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #D8FAFF,
+            #70E3FF,
+            #4E9BFF
+        );
+
+    color: #03172C;
+
+    font-weight: 800;
+
+    font-family: var(--font-body);
+
+    cursor: pointer;
+
+    transition: .35s;
+
+    box-shadow:
+
+        0 12px 30px rgba(0, 180, 255, .28),
+
+        0 0 20px rgba(100, 225, 255, .15),
+
+        inset 0 1px rgba(255, 255, 255, .85);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/*=========================================*
+* ✨ AUTH BUTTON SHINE
+*=========================================*/
+
+.auth-form button::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -180%;
+
+    left: -60%;
+
+    width: 55%;
+
+    height: 420%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, .75),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    transition: 1s;
+}
+
+
+.auth-form button:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.02);
+
+    box-shadow:
+
+        0 18px 40px rgba(0, 190, 255, .42),
+
+        0 0 30px rgba(120, 235, 255, .30);
+}
+
+
+.auth-form button:hover::before {
+
+    left: 150%;
+}
+
+
+/*=========================================*
+* 🔄 AUTH SWITCH
+*=========================================*/
+
+.auth-switch {
+
+    margin-top: 24px;
+
+    color: #AFCFDF;
+
+    font-size: .92rem;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, .75);
+}
+
+
+.auth-switch a {
+
+    color: #8DEBFF;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    text-shadow:
+        0 0 8px rgba(70, 220, 255, .35);
+
+    transition: .3s;
+}
+
+
+.auth-switch a:hover {
+
+    color: #FFFFFF;
+
+    text-shadow:
+
+        0 0 10px #49C2DD,
+
+        0 0 20px rgba(70, 220, 255, .55);
+}
+
+
+/*=========================================*
+* ⚠️ AUTH ERROR
+*=========================================*/
+
+.auth-error {
+
+    display: none;
+
+    padding: 12px 16px;
+
+    border-radius: 15px;
+
+    background:
+
+        rgba(255, 70, 110, .12);
+
+    border: 1px solid rgba(255, 100, 140, .38);
+
+    color: #FFD6E1;
+
+    margin-bottom: 18px;
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 0 18px rgba(255, 80, 120, .08);
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, .65);
+}
+
+
+.auth-error.show {
+
+    display: block;
+
+    animation:
+        shake .35s;
+}
+
+
+@keyframes shake {
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    50% {
+        transform: translateX(4px);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+}
+
+
+/*=========================================*
+* ❄️ FROZEN APP SHELL
+*=========================================*/
+
+.app-shell {
+
+    display: flex;
+
+    min-height: 100vh;
+
+    position: relative;
+
+    isolation: isolate;
+}
+
+```css
+/*=========================================*
+* ❄️🌙 DARK FROZEN SIDEBAR
+*=========================================*/
+
+.sidebar {
+
+    width: 270px;
+
+    flex-shrink: 0;
+
+    margin: 18px;
+
+    padding: 28px 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    position: sticky;
+
+    top: 18px;
+
+    height: calc(100vh - 36px);
+
+    border-radius: 32px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(12, 48, 82, .82),
+            rgba(3, 18, 42, .88)
+        ),
+
+        radial-gradient(
+            circle at 20% 10%,
+            rgba(100, 225, 255, .14),
+            transparent 35%
+        );
+
+    backdrop-filter: blur(30px);
+
+    -webkit-backdrop-filter: blur(30px);
+
+    border: 1px solid rgba(140, 230, 255, .38);
+
+    box-shadow:
+
+        0 25px 55px rgba(0, 0, 0, .55),
+
+        0 0 30px rgba(40, 200, 255, .13),
+
+        0 0 60px rgba(60, 150, 255, .06),
+
+        inset 0 1px 2px rgba(230, 255, 255, .22),
+
+        inset 0 -15px 30px rgba(0, 100, 180, .08);
+
+    overflow: hidden;
+
+    z-index: 10;
+}
+
+
+/*=========================================*
+* ✨ SIDEBAR CRYSTAL SHINE
+*=========================================*/
+
+.sidebar::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -180%;
+
+    left: -60%;
+
+    width: 70%;
+
+    height: 450%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(220, 250, 255, .14),
+            rgba(255, 255, 255, .30),
+            rgba(150, 235, 255, .12),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    animation:
+        sidebarShine 8s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+@keyframes sidebarShine {
+
+    0% {
+        left: -60%;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    50% {
+        left: 180%;
+        opacity: .7;
+    }
+
+    100% {
+        left: 180%;
+        opacity: 0;
+    }
+}
+
+
+/*=========================================*
+* ❄️ SIDEBAR ICE BORDER
+*=========================================*/
+
+.sidebar::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 32px;
+
+    border: 1px solid rgba(160, 240, 255, .10);
+
+    box-shadow:
+        inset 0 0 25px rgba(70, 210, 255, .05);
+
+    pointer-events: none;
+}
+
+
+/*=========================================*
+* ❄️ LOGO
+*=========================================*/
+
+.sidebar-logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 8px 12px 28px;
+
+    font-family: var(--font-display);
+
+    font-size: 1.45rem;
+
+    font-weight: 800;
+
+    color: #F2FDFF;
+
+    letter-spacing: .4px;
+
+    text-shadow:
+
+        0 2px 5px rgba(0, 0, 0, .8),
+
+        0 0 10px rgba(120, 230, 255, .75),
+
+        0 0 25px rgba(50, 200, 255, .35);
+}
+
+
+/*=========================================*
+* ❄️ LOGO ICON
+*=========================================*/
+
+.sidebar-logo i {
+
+    font-size: 28px;
+
+    color: #8DEBFF;
+
+    text-shadow:
+
+        0 0 8px #7CE8FF,
+
+        0 0 20px rgba(80, 220, 255, .75);
+
+    animation:
+        logoGlow 3s ease-in-out infinite;
+}
+
+
+@keyframes logoGlow {
+
+    0%,
+    100% {
+
+        transform: scale(1);
+
+        filter:
+            drop-shadow(0 0 4px rgba(100, 225, 255, .35));
+    }
+
+    50% {
+
+        transform: scale(1.15);
+
+        filter:
+            drop-shadow(0 0 15px #7CE8FF)
+            drop-shadow(0 0 25px rgba(70, 210, 255, .45));
+    }
+}
+
+
+/*=========================================*
+* ❄️ NAVIGATION
+*=========================================*/
+
+.nav-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    flex: 1;
+}
+
+
+/*=========================================*
+* 💎 NAV ITEM
+*=========================================*/
+
+.nav-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 14px 18px;
+
+    border-radius: 18px;
+
+    font-weight: 600;
+
+    font-size: .95rem;
+
+    color: #C7E5F2;
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        color .35s ease,
+        box-shadow .35s ease;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid transparent;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, .75);
+}
+
+
+/*=========================================*
+* 🔹 NAV ICON
+*=========================================*/
+
+.nav-item i {
+
+    width: 22px;
+
+    font-size: 18px;
+
+    text-align: center;
+
+    color: #8ADFFF;
+
+    transition: .35s;
+
+    text-shadow:
+        0 0 8px rgba(80, 215, 255, .35);
+}
+
+
+/*=========================================*
+* ✨ NAV LIGHT SWEEP
+*=========================================*/
+
+.nav-item::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -100%;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(120, 230, 255, .10),
+            transparent
+        );
+
+    transition: .5s;
+
+    pointer-events: none;
+}
+
+
+/*=========================================*
+* 🌨️ NAV HOVER
+*=========================================*/
+
+.nav-item:hover {
+
+    transform:
+        translateX(8px);
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(50, 150, 200, .20),
+            rgba(80, 210, 255, .07)
+        );
+
+    border-color:
+        rgba(120, 225, 255, .25);
+
+    color: #F2FDFF;
+
+    box-shadow:
+
+        0 10px 25px rgba(0, 0, 0, .30),
+
+        0 0 20px rgba(60, 210, 255, .12);
+}
+
+
+.nav-item:hover i {
+
+    color: #FFFFFF;
+
+    transform:
+        scale(1.12);
+
+    text-shadow:
+
+        0 0 8px #7CE8FF,
+
+        0 0 18px rgba(70, 210, 255, .65);
+}
+
+
+.nav-item:hover::before {
+
+    left: 100%;
+}
+
+
+/*=========================================*
+* ❄️ ACTIVE NAV ITEM
+*=========================================*/
+
+.nav-item.active {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #123E68,
+            #176D9A,
+            #237CC9
+        );
+
+    color: #FFFFFF;
+
+    border-color:
+        rgba(170, 242, 255, .45);
+
+    box-shadow:
+
+        0 12px 30px rgba(0, 120, 220, .32),
+
+        0 0 22px rgba(70, 210, 255, .22),
+
+        inset 0 1px rgba(255, 255, 255, .20);
+}
+
+
+.nav-item.active i {
+
+    color: #FFFFFF;
+
+    text-shadow:
+
+        0 0 8px #BDF7FF,
+
+        0 0 20px #4EDCFF;
+}
+
+
+/*=========================================*
+* ✨ ACTIVE LEFT ICE LINE
+*=========================================*/
+
+.nav-item.active::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 20%;
+
+    width: 3px;
+
+    height: 60%;
+
+    border-radius: 10px;
+
+    background: #BDF7FF;
+
+    box-shadow:
+
+        0 0 8px #7CE8FF,
+
+        0 0 18px #4EDCFF;
+}
+
+
+/*=========================================*
+* 🌙 SIDEBAR FOOTER
+*=========================================*/
+
+.sidebar-footer {
+
+    padding-top: 18px;
+
+    border-top:
+        1px solid rgba(160, 235, 255, .18);
+
+    color: #A9D4E6;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, .7);
+}
+
+
+/*=========================================*
+* 🌌 MAIN CONTENT
+*=========================================*/
+
+.main-content {
+
+    flex: 1;
+
+    padding: 30px 35px 60px;
+
+    min-width: 0;
+}
+
+
+/*=========================================*
+* 💎 DARK FROZEN TOPBAR
+*=========================================*/
+
+.topbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 30px;
+
+    padding: 20px 25px;
+
+    border-radius: 25px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(12, 48, 82, .75),
+            rgba(4, 20, 45, .80)
+        );
+
+    backdrop-filter: blur(25px);
+
+    -webkit-backdrop-filter: blur(25px);
+
+    border:
+        1px solid rgba(135, 225, 255, .32);
+
+    box-shadow:
+
+        0 15px 35px rgba(0, 0, 0, .40),
+
+        0 0 25px rgba(50, 200, 255, .10),
+
+        inset 0 1px rgba(220, 250, 255, .15);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/*=========================================*
+* ✨ TOPBAR SHINE
+*=========================================*/
+
+.topbar::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -100%;
+
+    width: 45%;
+
+    height: 100%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(190, 245, 255, .10),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    animation:
+        topbarShine 9s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+@keyframes topbarShine {
+
+    0% {
+        left: -100%;
+    }
+
+    45%,
+    100% {
+        left: 160%;
+    }
+}
+
+
+/*=========================================*
+* ❄️ TOPBAR TITLE
+*=========================================*/
+
+.topbar h1 {
+
+    font-family: var(--font-display);
+
+    font-size: 2rem;
+
+    font-weight: 800;
+
+    color: #F1FCFF;
+
+    text-shadow:
+
+        0 2px 5px rgba(0, 0, 0, .85),
+
+        0 0 10px rgba(120, 230, 255, .75),
+
+        0 0 25px rgba(70, 210, 255, .35);
+}
+
+
+/*=========================================*
+* 📝 GREETING SUBTITLE
+*=========================================*/
+
+.greet-sub {
+
+    color: #A9D5E7;
+
+    margin-top: 6px;
+
+    font-size: .92rem;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, .75);
+}
+
+
+/*=========================================*
+* 🔹 TOPBAR RIGHT
+*=========================================*/
+
+.topbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+}
+```
+
+```css
+/*=========================================*
+* ❄️ AVATAR — FROZEN CRYSTAL
+*=========================================*/
+
+.avatar {
+
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 3px solid #8DEBFF;
+
+    background:
+        linear-gradient(
+            145deg,
+            #123C61,
+            #06172F
+        );
+
+    box-shadow:
+
+        0 0 12px rgba(100, 225, 255, .45),
+
+        0 0 28px rgba(50, 190, 255, .20),
+
+        inset 0 0 10px rgba(180, 245, 255, .15);
+
+    transition: .45s;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.avatar:hover {
+
+    transform:
+        rotate(8deg)
+        scale(1.08);
+
+    border-color: #D8FAFF;
+
+    box-shadow:
+
+        0 0 18px rgba(130, 235, 255, .75),
+
+        0 0 40px rgba(50, 200, 255, .38),
+
+        inset 0 0 15px rgba(200, 250, 255, .20);
+}
+
+
+/*=========================================*
+* 📱 MOBILE TOPBAR
+*=========================================*/
+
+.mobile-topbar {
+
+    display: none;
+
+}
+
+
+/*=========================================*
+* ❄️ HAMBURGER
+*=========================================*/
+
+.hamburger {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(22, 70, 105, .78),
+            rgba(3, 18, 42, .88)
+        );
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+
+    border:
+        1px solid rgba(130, 230, 255, .38);
+
+    color: #DDF9FF;
+
+    transition: .35s;
+
+    box-shadow:
+
+        0 8px 20px rgba(0, 0, 0, .35),
+
+        0 0 15px rgba(70, 210, 255, .10);
+}
+
+
+.hamburger:hover {
+
+    transform:
+        rotate(90deg)
+        scale(1.1);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #17688F,
+            #3156A5
+        );
+
+    color: #FFFFFF;
+
+    border-color: #BDF5FF;
+
+    box-shadow:
+
+        0 0 20px rgba(95, 214, 255, .55),
+
+        0 0 40px rgba(70, 180, 255, .20);
+}
+
+
+/*==================================================*
+* ❄️💎 DARK FROZEN PREMIUM DASHBOARD
+*==================================================*/
+
+.stat-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 28px;
+
+    margin: 35px 0;
+}
+
+
+/*==================================================*
+* 💎 DARK DIAMOND CRYSTAL CARD
+*==================================================*/
+
+.stat-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 28px;
+
+    border-radius: 28px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(15, 54, 82, .86),
+            rgba(4, 20, 43, .92)
+        );
+
+    backdrop-filter: blur(28px);
+
+    -webkit-backdrop-filter: blur(28px);
+
+    border:
+        1px solid rgba(115, 220, 255, .30);
+
+    box-shadow:
+
+        0 18px 40px rgba(0, 0, 0, .48),
+
+        0 0 25px rgba(40, 190, 255, .08),
+
+        inset 0 1px 2px rgba(220, 250, 255, .18),
+
+        inset 0 -12px 25px rgba(0, 80, 150, .08);
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease,
+        border-color .45s ease;
+
+    animation:
+        floating 5s ease-in-out infinite;
+
+    isolation: isolate;
+}
+
+
+/*==================================================*
+* ❄️ DIAMOND CRYSTAL BACKGROUND
+*==================================================*/
+
+.stat-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        /* Diamond 1 */
+        linear-gradient(
+            135deg,
+            transparent 0%,
+            rgba(150, 235, 255, .07) 24%,
+            transparent 25%,
+            transparent 55%,
+            rgba(100, 210, 255, .06) 56%,
+            transparent 57%
+        ),
+
+        /* Diamond 2 */
+        linear-gradient(
+            45deg,
+            transparent 0%,
+            transparent 48%,
+            rgba(190, 245, 255, .05) 49%,
+            transparent 50%
+        ),
+
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(100, 225, 255, .13),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(70, 100, 255, .10),
+            transparent 35%
+        );
+
+    opacity: .9;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/*==================================================*
+* ✨ CRYSTAL GLITTER SHINE
+*==================================================*/
+
+.stat-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: -160%;
+
+    left: -70%;
+
+    width: 55%;
+
+    height: 400%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(220, 250, 255, .06),
+            rgba(255, 255, 255, .38),
+            rgba(140, 235, 255, .10),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    transition: 1.1s;
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+
+/*==================================================*
+* ✨ GLITTER DOTS
+*==================================================*/
+
+.stat-card {
+
+    --glitter:
+        radial-gradient(
+            circle at 20% 25%,
+            rgba(255,255,255,.85) 0 1px,
+            transparent 2px
+        ),
+
+        radial-gradient(
+            circle at 75% 18%,
+            rgba(150,240,255,.80) 0 1px,
+            transparent 2px
+        ),
+
+        radial-gradient(
+            circle at 85% 72%,
+            rgba(255,255,255,.65) 0 1px,
+            transparent 2px
+        ),
+
+        radial-gradient(
+            circle at 35% 82%,
+            rgba(120,225,255,.60) 0 1px,
+            transparent 2px
+        );
+
+    background-image:
+
+        var(--glitter),
+
+        linear-gradient(
+            145deg,
+            rgba(15, 54, 82, .86),
+            rgba(4, 20, 43, .94)
+        );
+}
+
+
+/*==================================================*
+* 💎 CARD HOVER
+*==================================================*/
+
+.stat-card:hover {
+
+    transform:
+        translateY(-12px)
+        scale(1.03);
+
+    border-color:
+        rgba(145, 238, 255, .72);
+
+    box-shadow:
+
+        0 25px 55px rgba(0, 0, 0, .60),
+
+        0 0 25px rgba(60, 210, 255, .20),
+
+        0 0 55px rgba(60, 180, 255, .10),
+
+        inset 0 1px 2px rgba(230, 255, 255, .25);
+}
+
+
+.stat-card:hover::after {
+
+    left: 150%;
+}
+
+
+/*==================================================*
+* ❄️ CARD FLOATING
+*==================================================*/
+
+.stat-card:nth-child(2) {
+
+    animation-delay: .5s;
+}
+
+.stat-card:nth-child(3) {
+
+    animation-delay: 1s;
+}
+
+.stat-card:nth-child(4) {
+
+    animation-delay: 1.5s;
+}
+
+
+@keyframes floating {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-8px);
+    }
+}
+
+
+/*==================================================*
+* 💎 STAT ICON
+*==================================================*/
+
+.stat-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    flex-shrink: 0;
+
+    border-radius: 22px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 28px;
+
+    color: #E9FCFF;
+
+    border:
+        1px solid rgba(210, 250, 255, .35);
+
+    box-shadow:
+
+        0 12px 25px rgba(0, 0, 0, .35),
+
+        0 0 20px rgba(70, 210, 255, .16),
+
+        inset 0 1px rgba(255, 255, 255, .25);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/*==================================================*
+* ❄️ ICON CRYSTAL SHINE
+*==================================================*/
+
+.stat-icon::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 35%;
+
+    height: 160%;
+
+    top: -30%;
+
+    left: -70%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.45),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    animation:
+        iconShine 5s ease-in-out infinite;
+}
+
+
+@keyframes iconShine {
+
+    0%,
+    55% {
+
+        left: -70%;
+    }
+
+    75%,
+    100% {
+
+        left: 150%;
+    }
+}
+
+
+/*==================================================*
+* 🔵 ICE BLUE ICON
+*==================================================*/
+
+.stat-icon.pink {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #163B63,
+            #174E78,
+            #3B87B8
+        );
+
+    box-shadow:
+
+        0 10px 25px rgba(30, 130, 200, .28),
+
+        0 0 20px rgba(80, 210, 255, .14);
+}
+
+
+/*==================================================*
+* 🔷 SKY BLUE DIAMOND ICON
+*==================================================*/
+
+.stat-icon.sky {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #172E61,
+            #214D91,
+            #347EC1
+        );
+
+    box-shadow:
+
+        0 10px 25px rgba(50, 110, 220, .30),
+
+        0 0 22px rgba(80, 180, 255, .15);
+}
+
+
+/*==================================================*
+* 💜 FROZEN LAVENDER ICON
+*==================================================*/
+
+.stat-icon.lav {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #272653,
+            #353B83,
+            #5262B5
+        );
+
+    box-shadow:
+
+        0 10px 25px rgba(80, 80, 190, .30),
+
+        0 0 22px rgba(130, 150, 255, .15);
+}
+
+
+/*==================================================*
+* 💎 FROZEN CRYSTAL ICON
+*==================================================*/
+
+.stat-icon.green {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #123F4F,
+            #12647A,
+            #2499B2
+        );
+
+    box-shadow:
+
+        0 10px 25px rgba(30, 170, 190, .30),
+
+        0 0 22px rgba(70, 220, 230, .16);
+}
+
+
+/*==================================================*
+* 📝 STAT LABEL
+*==================================================*/
+
+.stat-label {
+
+    font-size: .75rem;
+
+    color: #A9CFE0;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    font-weight: 700;
+
+    text-shadow:
+
+        0 1px 4px rgba(0, 0, 0, .80),
+
+        0 0 8px rgba(100, 220, 255, .15);
+}
+
+
+/*==================================================*
+* 💎 STAT VALUE
+*==================================================*/
+
+.stat-value {
+
+    font-size: 2rem;
+
+    font-weight: 800;
+
+    margin-top: 8px;
+
+    color: #F0FCFF;
+
+    letter-spacing: .5px;
+
+    text-shadow:
+
+        0 2px 5px rgba(0, 0, 0, .90),
+
+        0 0 10px rgba(130, 235, 255, .75),
+
+        0 0 22px rgba(60, 200, 255, .30);
+}
+
+
+/*==================================================*
+* ✨ STAT CONTENT — KEEP ABOVE EFFECTS
+*==================================================*/
+
+.stat-card > * {
+
+    position: relative;
+
+    z-index: 10;
+}
+```
+
+```css
+/*===================================*
+* ❄️ SECTION TITLE
+*===================================*/
+
+.section-title {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 22px;
+
+    position: relative;
+}
+
+
+.section-title h2 {
+
+    font-family: var(--font-display);
+
+    font-size: 1.4rem;
+
+    font-weight: 800;
+
+    color: #F0FCFF;
+
+    letter-spacing: .3px;
+
+    text-shadow:
+
+        0 2px 5px rgba(0, 0, 0, .85),
+
+        0 0 10px rgba(130, 235, 255, .80),
+
+        0 0 25px rgba(70, 210, 255, .35);
+}
+
+
+/* Small Frozen underline */
+
+.section-title h2::after {
+
+    content: "";
+
+    display: block;
+
+    width: 55px;
+
+    height: 3px;
+
+    margin-top: 7px;
+
+    border-radius: 10px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #7DE6FF,
+            #3C9FFF,
+            transparent
+        );
+
+    box-shadow:
+
+        0 0 8px rgba(100, 225, 255, .65),
+
+        0 0 18px rgba(60, 180, 255, .25);
+}
+
+
+/*===================================*
+* 💎 CHART & SUMMARY
+*===================================*/
+
+.two-col {
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr;
+
+    gap: 28px;
+
+    margin-top: 20px;
+}
+
+
+/*===================================*
+* ❄️ DARK FROZEN CHART
+*===================================*/
+
+.chart-wrap {
+
+    height: 330px;
+
+    padding: 15px;
+
+    border-radius: 25px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(12, 48, 80, .78),
+            rgba(3, 19, 42, .88)
+        );
+
+    backdrop-filter: blur(22px);
+
+    -webkit-backdrop-filter: blur(22px);
+
+    border:
+        1px solid rgba(130, 225, 255, .28);
+
+    box-shadow:
+
+        0 18px 40px rgba(0, 0, 0, .42),
+
+        0 0 25px rgba(50, 200, 255, .08),
+
+        inset 0 1px rgba(220, 250, 255, .16),
+
+        inset 0 -12px 25px rgba(0, 80, 150, .08);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Crystal reflection */
+
+.chart-wrap::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -100%;
+
+    left: -70%;
+
+    width: 50%;
+
+    height: 300%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(210, 250, 255, .12),
+            rgba(255, 255, 255, .22),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    animation:
+        chartShine 9s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+@keyframes chartShine {
+
+    0%,
+    55% {
+
+        left: -70%;
+
+        opacity: 0;
+    }
+
+    70% {
+
+        opacity: 1;
+    }
+
+    100% {
+
+        left: 160%;
+
+        opacity: 0;
+    }
+}
+
+
+/*===================================*
+* ❄️ SUMMARY LIST
+*===================================*/
+
+.list-clean {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+
+/*===================================*
+* 💎 SUMMARY ROW
+*===================================*/
+
+.list-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 18px 20px;
+
+    border-radius: 18px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(18, 62, 91, .70),
+            rgba(4, 23, 47, .82)
+        );
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    border:
+        1px solid rgba(115, 220, 255, .26);
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+
+    box-shadow:
+
+        0 10px 25px rgba(0, 0, 0, .28),
+
+        inset 0 1px rgba(220, 250, 255, .10);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Diamond reflection */
+
+.list-row::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            transparent 25%,
+            rgba(130, 230, 255, .05) 25.5%,
+            transparent 26%,
+            transparent 70%,
+            rgba(170, 240, 255, .04) 70.5%,
+            transparent 71%
+        );
+
+    pointer-events: none;
+}
+
+
+/*===================================*
+* ✨ SUMMARY HOVER
+*===================================*/
+
+.list-row:hover {
+
+    transform:
+        translateX(8px);
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(35, 105, 140, .78),
+            rgba(8, 38, 67, .86)
+        );
+
+    border-color:
+        rgba(135, 235, 255, .55);
+
+    box-shadow:
+
+        0 12px 30px rgba(0, 0, 0, .40),
+
+        0 0 22px rgba(60, 210, 255, .16),
+
+        inset 0 1px rgba(220, 250, 255, .18);
+}
+
+
+/*===================================*
+* 🔹 SUMMARY LEFT
+*===================================*/
+
+.list-row-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    color: #DDF6FF;
+
+    font-weight: 600;
+
+    text-shadow:
+        0 1px 4px rgba(0, 0, 0, .80);
+}
+
+
+/*===================================*
+* ❄️ CATEGORY DOT
+*===================================*/
+
+.cat-dot {
+
+    width: 14px;
+
+    height: 14px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle at 30% 30%,
+            #FFFFFF,
+            #9CEFFF 35%,
+            #39BFEA 70%,
+            #176AA0
+        );
+
+    border:
+        1px solid rgba(220, 250, 255, .65);
+
+    box-shadow:
+
+        0 0 8px #7FDcff,
+
+        0 0 18px rgba(80, 220, 255, .75),
+
+        0 0 30px rgba(50, 180, 255, .30);
+
+    animation:
+        dotGlow 3s ease-in-out infinite;
+}
+
+
+@keyframes dotGlow {
+
+    0%,
+    100% {
+
+        transform: scale(1);
+
+        box-shadow:
+
+            0 0 8px #7FDcff,
+
+            0 0 18px rgba(80, 220, 255, .55);
+    }
+
+    50% {
+
+        transform: scale(1.15);
+
+        box-shadow:
+
+            0 0 12px #BDF7FF,
+
+            0 0 25px rgba(80, 220, 255, .85),
+
+            0 0 35px rgba(50, 180, 255, .35);
+    }
+}
+
+
+```css
+/*==================================================*
+* ❄️🌙 DARK FROZEN TRANSACTION SECTION
+*==================================================*/
+
+.tx-toolbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 28px;
+}
+
+
+/*==================================================*
+* ❄️ TRANSACTION FILTERS
+*==================================================*/
+
+.tx-filters {
+
+    display: flex;
+
+    gap: 14px;
+
+    flex-wrap: wrap;
+}
+
+
+.tx-filters select,
+.tx-filters input {
+
+    padding: 12px 18px;
+
+    border-radius: 18px;
+
+    border:
+        1px solid rgba(130, 225, 255, .30);
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(15, 58, 88, .75),
+            rgba(3, 20, 43, .86)
+        );
+
+    backdrop-filter: blur(22px);
+
+    -webkit-backdrop-filter: blur(22px);
+
+    color: #EAFBFF;
+
+    font-family: var(--font-body);
+
+    outline: none;
+
+    transition:
+        .35s ease;
+
+    box-shadow:
+
+        0 8px 20px rgba(0, 0, 0, .28),
+
+        inset 0 1px rgba(220, 250, 255, .12);
+}
+
+
+/*====================================*
+* ✨ FILTER PLACEHOLDER
+*=====================================*/
+
+.tx-filters input::placeholder {
+
+    color: #91C4D8;
+
+    opacity: .9;
+}
+
+
+/*====================================*
+* ❄️ FILTER HOVER
+*=====================================*/
+
+.tx-filters select:hover,
+.tx-filters input:hover {
+
+    border-color:
+        rgba(120, 230, 255, .65);
+
+    box-shadow:
+
+        0 0 15px rgba(80, 210, 255, .12),
+
+        inset 0 1px rgba(220, 250, 255, .15);
+}
+
+
+/*====================================*
+* 💎 FILTER FOCUS
+*=====================================*/
+
+.tx-filters select:focus,
+.tx-filters input:focus {
+
+    outline: none;
+
+    border-color:
+        #7DE6FF;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(20, 72, 105, .82),
+            rgba(4, 25, 52, .90)
+        );
+
+    box-shadow:
+
+        0 0 0 3px rgba(100, 225, 255, .10),
+
+        0 0 20px rgba(111, 217, 255, .38),
+
+        inset 0 0 15px rgba(100, 220, 255, .06);
+}
+
+
+/*====================================*
+* 🔽 SELECT ARROW SUPPORT
+*=====================================*/
+
+.tx-filters select option {
+
+    background: #071D35;
+
+    color: #EAFBFF;
+}
+
+
+/*=============================*
+* ❄️ TRANSACTION LIST
+*==============================*/
+
+.tx-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+
+/*====================================*
+* 💎 DARK FROZEN TRANSACTION CARD
+*=====================================*/
+
+.tx-item {
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 22px;
+
+    flex-wrap: wrap;
+
+    padding: 24px 26px;
+
+    margin-bottom: 8px;
+
+    border-radius: 28px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(14, 55, 84, .82),
+            rgba(3, 19, 42, .91)
+        );
+
+    backdrop-filter: blur(28px);
+
+    -webkit-backdrop-filter: blur(28px);
+
+    border:
+        1px solid rgba(125, 225, 255, .30);
+
+    box-shadow:
+
+        0 18px 40px rgba(0, 0, 0, .45),
+
+        0 0 25px rgba(40, 190, 255, .08),
+
+        inset 0 1px 2px rgba(230, 255, 255, .18),
+
+        inset 0 -12px 25px rgba(0, 80, 150, .08);
+
+    transition:
+        transform .45s ease,
+        border-color .45s ease,
+        box-shadow .45s ease;
+
+    animation:
+        frozenFloat 5s ease-in-out infinite;
+
+    isolation: isolate;
+}
+
+
+/*====================================*
+* 💎 DIAMOND CRYSTAL BACKGROUND
+*=====================================*/
+
+.tx-item::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 28px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            transparent 20%,
+            rgba(150, 235, 255, .045) 20.5%,
+            transparent 21%,
+            transparent 63%,
+            rgba(170, 240, 255, .04) 63.5%,
+            transparent 64%
+        ),
+
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(80, 210, 255, .09),
+            transparent 30%
+        );
+
+    border:
+        1px solid rgba(160, 235, 255, .12);
+
+    pointer-events: none;
+
+    transition:
+        .4s;
+
+    z-index: -1;
+}
+
+
+/*====================================*
+* ✨ CRYSTAL SHINE
+*=====================================*/
+
+.tx-item::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -180%;
+
+    left: -65%;
+
+    width: 55%;
+
+    height: 420%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(180, 245, 255, .08),
+            rgba(255, 255, 255, .35),
+            rgba(140, 235, 255, .10),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    transition:
+        1s;
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+
+/*====================================*
+* ❄️ TRANSACTION HOVER
+*=====================================*/
+
+.tx-item:hover {
+
+    transform:
+        translateY(-10px)
+        scale(1.02);
+
+    border-color:
+        rgba(145, 238, 255, .72);
+
+    box-shadow:
+
+        0 25px 55px rgba(0, 0, 0, .58),
+
+        0 0 28px rgba(70, 215, 255, .20),
+
+        0 0 55px rgba(50, 180, 255, .08),
+
+        inset 0 1px 2px rgba(230, 255, 255, .25);
+}
+
+
+.tx-item:hover::before {
+
+    left: 150%;
+}
+
+
+.tx-item:hover::after {
+
+    border-color:
+        rgba(140, 235, 255, .32);
+
+    box-shadow:
+
+        inset 0 0 20px rgba(100, 225, 255, .08),
+
+        0 0 25px rgba(120, 220, 255, .18);
+}
+
+
+/*====================================*
+* ❄️ FLOATING ANIMATION
+*=====================================*/
+
+@keyframes frozenFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-4px);
+    }
+}
+
+
+/*====================================*
+* ❄️ TRANSACTION LEFT
+*=====================================*/
+
+.tx-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex: 1;
+
+    min-width: 0;
+
+    position: relative;
+
+    transition:
+        all .4s ease;
+
+    z-index: 10;
+}
+
+
+/*====================================*
+* 💎 HOVER LEFT MOVEMENT
+*=====================================*/
+
+.tx-item:hover .tx-left {
+
+    transform:
+        translateX(8px);
+
+    filter:
+        drop-shadow(
+            0 0 12px rgba(120, 220, 255, .35)
+        );
+}
+
+
+/*====================================*
+* ❄️ ICE GLOW LINE
+*=====================================*/
+
+.tx-left::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -12px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    width: 4px;
+
+    height: 0;
+
+    border-radius: 20px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #D9FAFF,
+            #58D6FF,
+            #176FC1
+        );
+
+    box-shadow:
+
+        0 0 8px #7DE6FF,
+
+        0 0 18px rgba(80, 215, 255, .65),
+
+        0 0 30px rgba(50, 170, 255, .25);
+
+    transition:
+        .4s ease;
+}
+
+
+.tx-item:hover .tx-left::before {
+
+    height: 70%;
+}
+
+
+/*====================================*
+* ✨ TRANSACTION TEXT
+*=====================================*/
+
+.tx-left h3,
+.tx-left strong {
+
+    color: #F0FCFF;
+
+    font-weight: 700;
+
+    text-shadow:
+
+        0 2px 4px rgba(0, 0, 0, .85),
+
+        0 0 8px rgba(120, 225, 255, .20);
+}
+
+
+.tx-left p,
+.tx-left small {
+
+    color: #A9D1E1;
+
+    margin-top: 4px;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, .70);
+}
+
+
+/*====================================*
+* 💎 TRANSACTION ICON
+*=====================================*/
+
+.tx-icon {
+
+    width: 58px;
+
+    height: 58px;
+
+    flex-shrink: 0;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 22px;
+
+    color: #EAFBFF;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #173F63,
+            #0B2847,
+            #173D68
+        );
+
+    border:
+        1px solid rgba(150, 235, 255, .35);
+
+    box-shadow:
+
+        0 10px 22px rgba(0, 0, 0, .38),
+
+        0 0 18px rgba(70, 210, 255, .12),
+
+        inset 0 1px rgba(255, 255, 255, .18);
+}
+
+
+/*====================================*
+* ❄️ TRANSACTION RIGHT
+*=====================================*/
+
+.tx-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+/*====================================*
+* 💎 TRANSACTION AMOUNT
+*=====================================*/
+
+.tx-amount {
+
+    color: #EFFFFF;
+
+    font-size: 1.05rem;
+
+    font-weight: 800;
+
+    text-shadow:
+
+        0 0 8px rgba(130, 235, 255, .45),
+
+        0 2px 4px rgba(0, 0, 0, .85);
+}
+
+
+/*====================================*
+* ❄️ POSITIVE AMOUNT
+*=====================================*/
+
+.tx-positive {
+
+    color: #9DFFD9;
+
+    text-shadow:
+
+        0 0 10px rgba(80, 255, 190, .40);
+}
+
+
+/*====================================*
+* 💗 NEGATIVE AMOUNT
+*=====================================*/
+
+.tx-negative {
+
+    color: #FFB8CC;
+
+    text-shadow:
+
+        0 0 10px rgba(255, 100, 150, .35);
+}
+
+```css
+/*=============================*
+* 💎 FROZEN TRANSACTION ICON
+*==============================*/
+
+.tx-icon {
+
+    width: 60px;
+
+    height: 60px;
+
+    flex-shrink: 0;
+
+    border-radius: 20px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 22px;
+
+    color: #EFFFFF;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #1C5575,
+            #0C2948,
+            #163C67
+        );
+
+    border:
+        1px solid rgba(145, 235, 255, .38);
+
+    box-shadow:
+
+        0 10px 24px rgba(0, 0, 0, .40),
+
+        0 0 18px rgba(64, 210, 255, .20),
+
+        inset 0 1px 2px rgba(235, 255, 255, .22);
+
+    animation:
+        iconFloat 3s ease-in-out infinite;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Crystal Shine */
+
+.tx-icon::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -80%;
+
+    left: -100%;
+
+    width: 50%;
+
+    height: 260%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, .35),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    animation:
+        iconShine 5s ease-in-out infinite;
+}
+
+
+@keyframes iconShine {
+
+    0%,
+    55% {
+
+        left: -100%;
+    }
+
+    75%,
+    100% {
+
+        left: 170%;
+    }
+}
+
+
+@keyframes iconFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-6px);
+    }
+}
+
+
+/*==============================*
+* ❄️ TRANSACTION TEXT
+*==============================*/
+
+.tx-info h4 {
+
+    font-family:
+        var(--font-display);
+
+    font-size: 1.08rem;
+
+    font-weight: 800;
+
+    color: #F2FCFF;
+
+    margin-bottom: 6px;
+
+    letter-spacing: .3px;
+
+    text-shadow:
+
+        0 2px 4px rgba(0, 0, 0, .85),
+
+        0 0 8px rgba(125, 220, 255, .45);
+
+    transition:
+        .35s;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+.tx-item:hover .tx-info h4 {
+
+    color: #C9F7FF;
+
+    transform:
+        translateX(3px);
+
+    text-shadow:
+
+        0 0 10px rgba(130, 235, 255, .70),
+
+        0 2px 5px rgba(0, 0, 0, .85);
+}
+
+
+.tx-info p {
+
+    font-size: .85rem;
+
+    color: #A9D4E4;
+
+    opacity: .95;
+
+    line-height: 1.6;
+
+    transition:
+        .35s;
+
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, .70);
+}
+
+
+.tx-item:hover .tx-info p {
+
+    color: #EFFFFF;
+
+    opacity: 1;
+}
+
+
+/*=============================*
+* 💎 TRANSACTION AMOUNT
+*==============================*/
+
+.tx-amount {
+
+    font-size: 1.2rem;
+
+    font-weight: 800;
+
+    font-family:
+        var(--font-display);
+
+    letter-spacing: .3px;
+
+    text-shadow:
+        0 2px 4px rgba(0, 0, 0, .80);
+}
+
+
+/*=============================*
+* ❄️ INCOME
+*==============================*/
+
+.tx-amount.income {
+
+    color: #9DFFD5;
+
+    text-shadow:
+
+        0 0 8px rgba(90, 255, 190, .55),
+
+        0 0 18px rgba(70, 255, 180, .25),
+
+        0 2px 4px rgba(0, 0, 0, .75);
+}
+
+
+/*=============================*
+* ❄️ EXPENSE
+*==============================*/
+
+.tx-amount.expense {
+
+    color: #FFB7CF;
+
+    text-shadow:
+
+        0 0 8px rgba(255, 130, 170, .55),
+
+        0 0 18px rgba(255, 100, 150, .22),
+
+        0 2px 4px rgba(0, 0, 0, .75);
+}
+
+
+/*=============================*
+* 💎 ACTION BUTTONS
+*==============================*/
+
+.tx-actions {
+
+    display: flex;
+
+    gap: 10px;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+.tx-actions button,
+.tx-actions a {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border:
+        1px solid rgba(130, 225, 255, .28);
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(22, 68, 96, .75),
+            rgba(4, 23, 46, .88)
+        );
+
+    backdrop-filter:
+        blur(16px);
+
+    -webkit-backdrop-filter:
+        blur(16px);
+
+    color: #DDF8FF;
+
+    cursor: pointer;
+
+    transition:
+        .35s;
+
+    box-shadow:
+
+        0 7px 16px rgba(0, 0, 0, .30),
+
+        inset 0 1px rgba(255, 255, 255, .12);
+}
+
+
+/* Hover */
+
+.tx-actions button:hover,
+.tx-actions a:hover {
+
+    transform:
+        rotate(12deg)
+        scale(1.12);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #257A9D,
+            #155080
+        );
+
+    color: #FFFFFF;
+
+    border-color:
+        #9DEEFF;
+
+    box-shadow:
+
+        0 0 15px rgba(95, 214, 255, .55),
+
+        0 0 30px rgba(70, 190, 255, .18),
+
+        inset 0 1px rgba(255, 255, 255, .25);
+}
+
+
+/*=============================*
+* ❄️ EMPTY STATE
+*==============================*/
+
+.empty-state {
+
+    padding: 80px 30px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(15, 57, 85, .78),
+            rgba(3, 20, 43, .90)
+        );
+
+    backdrop-filter:
+        blur(25px);
+
+    -webkit-backdrop-filter:
+        blur(25px);
+
+    border:
+        1px solid rgba(130, 225, 255, .30);
+
+    box-shadow:
+
+        0 20px 45px rgba(0, 0, 0, .45),
+
+        0 0 30px rgba(0, 180, 255, .10),
+
+        inset 0 1px rgba(220, 250, 255, .18);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Diamond reflection */
+
+.empty-state::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            transparent 25%,
+            rgba(140, 235, 255, .05) 25.5%,
+            transparent 26%,
+            transparent 70%,
+            rgba(160, 240, 255, .04) 70.5%,
+            transparent 71%
+        );
+
+    pointer-events: none;
+}
+
+
+/* Crystal Shine */
+
+.empty-state::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: -160%;
+
+    left: -70%;
+
+    width: 45%;
+
+    height: 400%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.08),
+            rgba(255,255,255,.30),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    animation:
+        emptyShine 8s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+@keyframes emptyShine {
+
+    0%,
+    60% {
+
+        left: -70%;
+
+        opacity: 0;
+    }
+
+    72% {
+
+        opacity: 1;
+    }
+
+    100% {
+
+        left: 160%;
+
+        opacity: 0;
+    }
+}
+
+
+/*=============================*
+* ❄️ EMPTY ICON
+*==============================*/
+
+.empty-state i {
+
+    font-size: 70px;
+
+    margin-bottom: 20px;
+
+    color: #A7F0FF;
+
+    filter:
+
+        drop-shadow(
+            0 0 8px rgba(130, 235, 255, .75)
+        )
+
+        drop-shadow(
+            0 0 20px rgba(70, 200, 255, .35)
+        );
+
+    animation:
+        snowFloat 3s ease-in-out infinite;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+/*=============================*
+* 💎 EMPTY TITLE
+*==============================*/
+
+.empty-state h3 {
+
+    color: #F1FCFF;
+
+    font-family:
+        var(--font-display);
+
+    font-weight: 800;
+
+    margin-bottom: 12px;
+
+    text-shadow:
+
+        0 2px 5px rgba(0, 0, 0, .85),
+
+        0 0 12px rgba(125, 225, 255, .40);
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+/*=============================*
+* ❄️ EMPTY DESCRIPTION
+*==============================*/
+
+.empty-state p {
+
+    color: #A9D5E5;
+
+    line-height: 1.7;
+
+    text-shadow:
+        0 1px 4px rgba(0, 0, 0, .75);
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+/*=============================*
+* ✨ SNOW FLOAT
+*==============================*/
+
+@keyframes snowFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-10px)
+            rotate(4deg);
+    }
+}
+
+```css
+/*==================================================*
+* 💎 FROZEN BADGES
+*==================================================*/
+
+.badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 8px 18px;
+
+    border-radius: 50px;
+
+    font-size: .75rem;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: #EFFFFF;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #1B5A7C,
+            #17416C,
+            #285C91
+        );
+
+    border:
+        1px solid rgba(150, 235, 255, .38);
+
+    box-shadow:
+
+        0 0 12px rgba(88, 199, 255, .25),
+
+        0 0 25px rgba(60, 180, 255, .12),
+
+        inset 0 1px rgba(255, 255, 255, .20);
+
+    text-shadow:
+
+        0 1px 4px rgba(0, 0, 0, .70);
+
+    transition: .35s;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Crystal Shine */
+
+.badge::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -100%;
+
+    left: -70%;
+
+    width: 45%;
+
+    height: 300%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.35),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    transition: 1s;
+}
+
+
+.badge:hover {
+
+    transform:
+        translateY(-2px)
+        scale(1.04);
+
+    border-color:
+        rgba(170, 245, 255, .70);
+
+    box-shadow:
+
+        0 0 18px rgba(88, 210, 255, .45),
+
+        0 0 35px rgba(60, 180, 255, .18);
+}
+
+
+.badge:hover::before {
+
+    left: 150%;
+}
+
+
+/*==================================================*
+* ❄️ SNOW FLOAT
+*==================================================*/
+
+@keyframes snowFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-10px);
+    }
+}
+
+
+/*==================================================*
+* 🌙 DARK FROZEN MODAL OVERLAY
+*==================================================*/
+
+.modal-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(40, 130, 180, .12),
+            transparent 45%
+        ),
+
+        rgba(1, 8, 20, .78);
+
+    backdrop-filter:
+        blur(12px);
+
+    -webkit-backdrop-filter:
+        blur(12px);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 1000;
+
+    padding: 20px;
+}
+
+
+.modal-overlay.show {
+
+    display: flex;
+}
+
+
+/*==================================================*
+* 💎 DARK CRYSTAL MODAL
+*==================================================*/
+
+.modal-box {
+
+    width: 100%;
+
+    max-width: 460px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 30px;
+
+    border-radius: 30px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(17, 61, 89, .94),
+            rgba(3, 18, 39, .97)
+        );
+
+    backdrop-filter:
+        blur(30px);
+
+    -webkit-backdrop-filter:
+        blur(30px);
+
+    border:
+        1px solid rgba(130, 230, 255, .38);
+
+    box-shadow:
+
+        0 30px 80px rgba(0, 0, 0, .65),
+
+        0 0 35px rgba(50, 190, 255, .15),
+
+        inset 0 1px 2px rgba(230, 255, 255, .20);
+
+    animation:
+        modalPop .25s ease;
+
+    position: relative;
+
+    overflow-x: hidden;
+}
+
+
+/* Diamond Crystal Pattern */
+
+.modal-box::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            transparent 24%,
+            rgba(150, 235, 255, .045) 25%,
+            transparent 26%
+        ),
+
+        linear-gradient(
+            45deg,
+            transparent 45%,
+            rgba(180, 245, 255, .035) 46%,
+            transparent 47%
+        );
+
+    pointer-events: none;
+}
+
+
+/* Modal shine */
+
+.modal-box::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: -150%;
+
+    left: -70%;
+
+    width: 45%;
+
+    height: 400%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.08),
+            rgba(255,255,255,.25),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    animation:
+        modalShine 8s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+@keyframes modalShine {
+
+    0%,
+    60% {
+
+        left: -70%;
+
+        opacity: 0;
+    }
+
+    72% {
+
+        opacity: 1;
+    }
+
+    100% {
+
+        left: 160%;
+
+        opacity: 0;
+    }
+}
+
+
+/*==================================================*
+* 💎 MODAL ANIMATION
+*==================================================*/
+
+@keyframes modalPop {
+
+    from {
+
+        transform:
+            scale(.92)
+            translateY(10px);
+
+        opacity: 0;
+    }
+
+    to {
+
+        transform:
+            scale(1)
+            translateY(0);
+
+        opacity: 1;
+    }
+}
+
+
+/*==================================================*
+* ❄️ MODAL HEAD
+*==================================================*/
+
+.modal-head {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+.modal-head h2,
+.modal-head h3 {
+
+    color: #F1FCFF;
+
+    font-family:
+        var(--font-display);
+
+    text-shadow:
+
+        0 2px 5px rgba(0,0,0,.85),
+
+        0 0 12px rgba(120,225,255,.40);
+}
+
+
+/*==================================================*
+* ❄️ MODAL CLOSE
+*==================================================*/
+
+.modal-close {
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 50%;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #244F70,
+            #102D4D
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #DDF8FF;
+
+    border:
+        1px solid rgba(140, 230, 255, .35);
+
+    cursor: pointer;
+
+    transition: .35s;
+
+    box-shadow:
+
+        0 0 12px rgba(80, 210, 255, .12);
+}
+
+
+.modal-close:hover {
+
+    transform:
+        rotate(90deg)
+        scale(1.1);
+
+    background:
+        #27769A;
+
+    color: #FFFFFF;
+
+    border-color:
+        #A8F1FF;
+
+    box-shadow:
+
+        0 0 20px rgba(95,214,255,.45);
+}
+
+
+/*==================================================*
+* 💎 MODAL ACTIONS
+*==================================================*/
+
+.modal-actions {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 22px;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+/*==================================================*
+* ❄️ GOAL TABS
+*==================================================*/
+
+.goal-tabs {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+    flex-wrap: wrap;
+}
+
+
+.goal-tab {
+
+    padding: 10px 22px;
+
+    border-radius: 999px;
+
+    font-weight: 700;
+
+    font-size: .88rem;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(20, 68, 96, .70),
+            rgba(4, 24, 48, .85)
+        );
+
+    color: #A9D1E2;
+
+    border:
+        1px solid rgba(120, 220, 255, .25);
+
+    box-shadow:
+
+        0 7px 16px rgba(0,0,0,.25),
+
+        inset 0 1px rgba(255,255,255,.10);
+
+    cursor: pointer;
+
+    transition: .35s;
+}
+
+
+.goal-tab:hover {
+
+    color: #EFFFFF;
+
+    border-color:
+        rgba(130,235,255,.55);
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+
+        0 0 18px rgba(80,210,255,.15);
+}
+
+
+/* Active */
+
+.goal-tab.active {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #1B6284,
+            #214F86,
+            #315A9C
+        );
+
+    color: #FFFFFF;
+
+    border-color:
+        rgba(160,240,255,.55);
+
+    box-shadow:
+
+        0 8px 25px rgba(30,150,220,.28),
+
+        0 0 18px rgba(80,210,255,.16),
+
+        inset 0 1px rgba(255,255,255,.20);
+
+    text-shadow:
+        0 1px 4px rgba(0,0,0,.70);
+}
+
+
+/*==================================================*
+* 💎 GOAL GRID
+*==================================================*/
+
+.goal-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(280px, 1fr)
+        );
+
+    gap: 18px;
+}
+
+
+/*==================================================*
+* ❄️ GOAL CARD HEADER
+*==================================================*/
+
+.goal-card-head {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+
+.goal-title {
+
+    font-size: 1.05rem;
+
+    font-weight: 800;
+
+    color: #EFFCFF;
+
+    margin-bottom: 2px;
+
+    text-shadow:
+        0 0 8px rgba(120,225,255,.25);
+}
+
+
+.goal-date {
+
+    font-size: .78rem;
+
+    color: #91BDCE;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,.70);
+}
+
+
+/*==================================================*
+* ❄️ PROGRESS TRACK
+*==================================================*/
+
+.progress-track {
+
+    width: 100%;
+
+    height: 10px;
+
+    border-radius: 999px;
+
+    background:
+
+        rgba(1, 15, 30, .75);
+
+    overflow: hidden;
+
+    margin: 12px 0 6px;
+
+    border:
+        1px solid rgba(120,220,255,.16);
+
+    box-shadow:
+
+        inset 0 2px 6px rgba(0,0,0,.50);
+}
+
+
+/*==================================================*
+* 💎 CRYSTAL PROGRESS
+*==================================================*/
+
+.progress-fill {
+
+    height: 100%;
+
+    border-radius: 999px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #167AA3,
+            #48C9ED,
+            #A6F4FF
+        );
+
+    transition:
+        width .4s ease;
+
+    box-shadow:
+
+        0 0 8px rgba(80,220,255,.65),
+
+        0 0 18px rgba(50,190,255,.28);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Progress shine */
+
+.progress-fill::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -100%;
+
+    width: 50%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.55),
+            transparent
+        );
+
+    animation:
+        progressShine 3.5s linear infinite;
+}
+
+
+@keyframes progressShine {
+
+    from {
+        left: -100%;
+    }
+
+    to {
+        left: 150%;
+    }
+}
+
+
+/*==================================================*
+* 📊 PROGRESS %
+*==================================================*/
+
+.progress-pct {
+
+    font-size: .78rem;
+
+    font-weight: 800;
+
+    color: #A9D8E8;
+
+    text-align: right;
+
+    text-shadow:
+        0 0 8px rgba(100,220,255,.25);
+}
+
+
+/*==================================================*
+* ❄️ CHECKLIST
+*==================================================*/
+
+.checklist {
+
+    margin-top: 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.check-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: .86rem;
+
+    color: #DDF5FC;
+}
+
+
+.check-item input {
+
+    width: 18px;
+
+    height: 18px;
+
+    accent-color: #52D6F5;
+
+    cursor: pointer;
+}
+
+
+.check-item.done span {
+
+    text-decoration:
+        line-through;
+
+    color: #7399AA;
+
+    opacity: .75;
+}
+
+
+/*==================================================*
+* ➕ CHECKLIST ADD
+*==================================================*/
+
+.checklist-add {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+
+.checklist-add input {
+
+    flex: 1;
+
+    padding: 8px 12px;
+
+    font-size: .82rem;
+
+    border-radius: 12px;
+
+    background:
+        rgba(5, 25, 45, .70);
+
+    border:
+        1px solid rgba(120,220,255,.25);
+
+    color: #EFFFFF;
+
+    outline: none;
+
+    transition: .3s;
+}
+
+
+.checklist-add input::placeholder {
+
+    color: #769DAE;
+}
+
+
+.checklist-add input:focus {
+
+    border-color:
+        #7DE6FF;
+
+    box-shadow:
+        0 0 15px rgba(80,210,255,.20);
+
+    background:
+        rgba(10, 43, 68, .82);
+}
+
+
+/* =========================================================
+❄️ DIARY EDITOR — SAVE + IMAGE + VIDEO + GLITTER CLOUDS
+========================================================= */
+
+/* 💎 Diary Editor */
+
+.diary-editor {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    margin-bottom: 35px;
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(4, 18, 45, .94),
+            rgba(7, 35, 70, .88),
+            rgba(12, 20, 55, .94)
+        );
+
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+
+    border: 1px solid rgba(140, 235, 255, .42);
+
+    box-shadow:
+        0 20px 55px rgba(0, 0, 30, .65),
+        0 0 35px rgba(0, 190, 255, .20),
+        inset 0 1px rgba(255, 255, 255, .18);
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+✨ GLITTER / SNOW PARTICLES
+========================================================= */
+
+.diary-editor::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -120px;
+
+    pointer-events: none;
+
+    background-image:
+
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.95) 1px,
+            transparent 2px
+        ),
+
+        radial-gradient(
+            circle,
+            rgba(170,245,255,.85) 1.5px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.65) 1px,
+            transparent 2px
+        );
+
+    background-size:
+        70px 70px,
+        110px 110px,
+        150px 150px;
+
+    animation:
+        diaryGlitter 15s linear infinite;
+
+    opacity: .28;
+
+    z-index: -1;
+}
+
+
+@keyframes diaryGlitter {
+
+    0% {
+        transform:
+            translateY(-40px)
+            translateX(0);
+    }
+
+    50% {
+        transform:
+            translateY(80px)
+            translateX(35px);
+    }
+
+    100% {
+        transform:
+            translateY(180px)
+            translateX(-20px);
+    }
+}
+
+
+/* =========================================================
+☁️ WHITE ANIMATED FROZEN CLOUDS
+========================================================= */
+
+.diary-editor::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: -15%;
+    bottom: -65px;
+
+    width: 130%;
+    height: 150px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 10% 80%,
+            rgba(255,255,255,.82) 0 8%,
+            transparent 9%
+        ),
+
+        radial-gradient(
+            ellipse at 25% 65%,
+            rgba(245,253,255,.88) 0 13%,
+            transparent 14%
+        ),
+
+        radial-gradient(
+            ellipse at 43% 80%,
+            rgba(255,255,255,.78) 0 10%,
+            transparent 11%
+        ),
+
+        radial-gradient(
+            ellipse at 62% 62%,
+            rgba(242,252,255,.90) 0 14%,
+            transparent 15%
+        ),
+
+        radial-gradient(
+            ellipse at 82% 78%,
+            rgba(255,255,255,.82) 0 12%,
+            transparent 13%
+        );
+
+    filter: blur(4px);
+
+    opacity: .45;
+
+    animation:
+        frozenClouds 18s ease-in-out infinite alternate;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+@keyframes frozenClouds {
+
+    from {
+        transform:
+            translateX(-45px)
+            translateY(8px);
+    }
+
+    to {
+        transform:
+            translateX(55px)
+            translateY(-12px);
+    }
+}
+
+
+/* =========================================================
+💾 DIARY ACTION BUTTONS
+========================================================= */
+
+.diary-actions {
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    z-index: 10;
+}
+
+
+.diary-actions .btn {
+
+    min-width: 140px;
+
+    padding: 13px 22px;
+
+    border-radius: 16px;
+
+    cursor: pointer;
+
+    color: #ecfcff;
+
+    font-weight: 700;
+
+    border:
+        1px solid rgba(120,225,255,.40);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20,100,145,.75),
+            rgba(10,35,75,.90)
+        );
+
+    box-shadow:
+        0 8px 25px rgba(0,150,255,.18),
+        inset 0 1px rgba(255,255,255,.15);
+
+    transition:
+        .35s ease;
+}
+
+
+.diary-actions .btn:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+
+    border-color:
+        #8ceeff;
+
+    box-shadow:
+        0 12px 32px rgba(0,190,255,.32),
+        0 0 22px rgba(100,225,255,.25);
+}
+
+
+/* =========================================================
+💾 SAVE BUTTON
+========================================================= */
+
+.diary-save-btn {
+
+    background:
+        linear-gradient(
+            135deg,
+            #126a91,
+            #173d78,
+            #10244f
+        ) !important;
+
+    border:
+        1px solid rgba(130,240,255,.60) !important;
+
+    text-shadow:
+        0 0 8px rgba(190,250,255,.6);
+
+    box-shadow:
+        0 0 18px rgba(50,210,255,.20),
+        inset 0 1px rgba(255,255,255,.22);
+}
+
+
+.diary-save-btn:hover {
+
+    box-shadow:
+        0 0 30px rgba(80,225,255,.45),
+        0 12px 35px rgba(0,160,255,.30);
+}
+
+
+/* =========================================================
+🖼️ IMAGE / VIDEO UPLOAD AREA
+========================================================= */
+
+.diary-upload-grid {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+    z-index: 10;
+}
+
+
+.upload-box {
+
+    position: relative;
+}
+
+
+.upload-box input[type="file"] {
+
+    display: none;
+}
+
+
+.upload-btn {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 16px;
+
+    border-radius: 18px;
+
+    cursor: pointer;
+
+    color: #e9fbff;
+
+    font-weight: 700;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20,90,130,.70),
+            rgba(15,35,80,.90)
+        );
+
+    border:
+        1px solid rgba(100,220,255,.40);
+
+    box-shadow:
+        0 8px 25px rgba(0,150,255,.16),
+        inset 0 1px rgba(255,255,255,.12);
+
+    transition:
+        .35s ease;
+}
+
+
+.upload-btn:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.02);
+
+    border-color:
+        #8ceeff;
+
+    box-shadow:
+        0 12px 30px rgba(0,180,255,.32),
+        0 0 22px rgba(90,220,255,.22);
+}
+
+
+/* =========================================================
+🖼️🎥 MEDIA PREVIEW
+========================================================= */
+
+.diary-media-preview {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(150px, 1fr)
+        );
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+    z-index: 10;
+}
+
+
+.media-preview-item {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background:
+        rgba(2,12,35,.90);
+
+    border:
+        1px solid rgba(100,220,255,.30);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,30,.50),
+        0 0 15px rgba(50,200,255,.10);
+
+    animation:
+        mediaAppear .5s ease;
+}
+
+
+@keyframes mediaAppear {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(15px)
+            scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+.media-preview-item img,
+.media-preview-item video {
+
+    display: block;
+
+    width: 100%;
+
+    height: 150px;
+
+    object-fit: cover;
+}
+
+
+/* ❄️ Media hover */
+
+.media-preview-item:hover {
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(140,240,255,.65);
+
+    box-shadow:
+        0 15px 30px rgba(0,0,30,.55),
+        0 0 25px rgba(70,220,255,.25);
+}
+
+
+/* =========================================================
+❌ REMOVE MEDIA BUTTON
+========================================================= */
+
+.media-remove {
+
+    position: absolute;
+
+    top: 8px;
+    right: 8px;
+
+    width: 30px;
+    height: 30px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(0,10,30,.85);
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    z-index: 5;
+
+    transition:
+        .3s;
+}
+
+
+.media-remove:hover {
+
+    background:
+        #ff557d;
+
+    box-shadow:
+        0 0 15px rgba(255,80,120,.65);
+
+    transform:
+        scale(1.12)
+        rotate(8deg);
+}
+
+
+/* =========================================================
+📱 MOBILE
+========================================================= */
+
+@media (max-width: 560px) {
+
+    .diary-editor {
+
+        padding:
+            22px 16px;
+    }
+
+    .diary-upload-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .diary-actions {
+
+        flex-direction:
+            column;
+    }
+
+    .diary-actions .btn {
+
+        width: 100%;
+    }
+
+    .diary-media-preview {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+/*==================================================*
+* ✨ CARD ENTRANCE
+*==================================================*/
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(50px)
+            scale(.96);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/*==================================================*
+* 💎 CARD HOVER
+*==================================================*/
+
+.diary-card:hover {
+
+    transform:
+        rotateX(5deg)
+        rotateY(-5deg)
+        translateY(-12px)
+        scale(1.025);
+
+    border-color:
+        rgba(145, 235, 255, .70);
+
+    box-shadow:
+
+        0 30px 60px rgba(0, 0, 0, .55),
+
+        0 0 28px rgba(70, 200, 255, .25),
+
+        0 0 55px rgba(50, 160, 220, .10);
+}
+
+
+/*==================================================*
+* 🖼️ DIARY IMAGE
+*==================================================*/
+
+.diary-card-img {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    transition:
+        .6s;
+
+    filter:
+        brightness(.72)
+        saturate(.85)
+        contrast(1.05);
+}
+
+
+.diary-card:hover .diary-card-img {
+
+    transform:
+        scale(1.08);
+
+    filter:
+        brightness(.86)
+        saturate(1)
+        contrast(1.08);
+}
+
+
+/* Image Overlay */
+
+.diary-card-img {
+
+    position: relative;
+}
+
+
+/*==================================================*
+* 📝 DIARY BODY
+*==================================================*/
+
+.diary-card-body {
+
+    padding: 22px;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+/*==================================================*
+* ❄️ DIARY TITLE
+*==================================================*/
+
+.diary-card h3 {
+
+    color: #ECFCFF;
+
+    font-family:
+        var(--font-display);
+
+    font-weight: 800;
+
+    letter-spacing: .2px;
+
+    text-shadow:
+
+        0 2px 5px rgba(0,0,0,.85),
+
+        0 0 12px rgba(100,225,255,.35);
+
+    transition: .35s;
+}
+
+
+.diary-card:hover h3 {
+
+    color: #BDF4FF;
+
+    text-shadow:
+
+        0 0 12px rgba(100,225,255,.65),
+
+        0 2px 5px rgba(0,0,0,.85);
+}
+
+
+/*==================================================*
+* 📅 DIARY DATE
+*==================================================*/
+
+.diary-date {
+
+    font-size: 13px;
+
+    color: #86B5C8;
+
+    margin: 8px 0;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,.70);
+}
+
+
+/*==================================================*
+* 📖 DIARY CONTENT
+*==================================================*/
+
+.diary-content {
+
+    font-size: .92rem;
+
+    line-height: 1.8;
+
+    color: #C5E1EA;
+
+    max-height: none;
+
+    overflow: visible;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,.65);
+}
+
+
+/*==================================================*
+* 😊 MOOD
+*==================================================*/
+
+.diary-mood {
+
+    font-size: 38px;
+
+    animation:
+        emojiFloat 3s ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            0 0 10px rgba(120,225,255,.30)
+        );
+}
+
+
+@keyframes emojiFloat {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-8px)
+            rotate(3deg);
+    }
+
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+}
+
+
+/*==================================================*
+* 🖼️ IMAGE STRIP
+*==================================================*/
+
+.diary-img-strip {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        #317B9C
+        transparent;
+}
+
+
+.diary-img-strip img {
+
+    width: 70px;
+
+    height: 70px;
+
+    border-radius: 15px;
+
+    object-fit: cover;
+
+    transition: .35s;
+
+    border:
+        1px solid rgba(140,230,255,.25);
+
+    box-shadow:
+
+        0 8px 18px rgba(0,0,0,.40),
+
+        0 0 12px rgba(0,170,255,.10);
+}
+
+
+.diary-img-strip img:hover {
+
+    transform:
+        scale(1.15)
+        rotate(-4deg);
+
+    border-color:
+        #9BEFFF;
+
+    box-shadow:
+
+        0 0 20px rgba(80,210,255,.35);
+}
+
+
+/*==================================================*
+* 😊 MOOD PICKER
+*==================================================*/
+
+.mood-picker {
+
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+
+.mood-opt {
+
+    width: 56px;
+
+    height: 56px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 28px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(24, 75, 101, .75),
+            rgba(5, 26, 49, .90)
+        );
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    transition: .35s;
+
+    border:
+        1px solid rgba(130,220,255,.25);
+
+    box-shadow:
+
+        0 8px 18px rgba(0,0,0,.30),
+
+        inset 0 1px rgba(255,255,255,.12);
+}
+
+
+.mood-opt:hover {
+
+    transform:
+        translateY(-6px)
+        scale(1.12);
+
+    border-color:
+        rgba(150,235,255,.65);
+
+    box-shadow:
+
+        0 0 18px rgba(70,210,255,.30),
+
+        0 0 30px rgba(60,170,255,.12);
+}
+
+
+.mood-opt.selected {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #1A7095,
+            #23558C,
+            #3476A5
+        );
+
+    border-color:
+        #8CEBFF;
+
+    box-shadow:
+
+        0 0 18px rgba(0,170,255,.55),
+
+        0 0 35px rgba(70,200,255,.18),
+
+        inset 0 1px rgba(255,255,255,.25);
+}
+
+
+/*==================================================*
+* ❄️ DIARY EMPTY STATE
+*==================================================*/
+
+.empty-state {
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(19, 70, 96, .75),
+            rgba(3, 23, 45, .92)
+        );
+
+    backdrop-filter:
+        blur(25px);
+
+    -webkit-backdrop-filter:
+        blur(25px);
+
+    border-radius: 28px;
+
+    padding: 55px;
+
+    text-align: center;
+
+    color: #C9EDF5;
+
+    border:
+        1px solid rgba(130,225,255,.28);
+
+    box-shadow:
+
+        0 20px 45px rgba(0,0,0,.45),
+
+        0 0 25px rgba(0,170,255,.10),
+
+        inset 0 1px rgba(255,255,255,.16);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Empty Crystal Glow */
+
+.empty-state::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+
+    height: 300px;
+
+    top: -180px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(90,220,255,.18),
+            transparent 70%
+        );
+
+    animation:
+        emptyGlow 5s ease-in-out infinite;
+}
+
+
+@keyframes emptyGlow {
+
+    0%,
+    100% {
+
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+
+    50% {
+
+        transform:
+            translateX(-50%)
+            scale(1.25);
+    }
+}
+
+
+.empty-state h3 {
+
+    color: #F0FCFF;
+
+    font-family:
+        var(--font-display);
+
+    text-shadow:
+
+        0 2px 5px rgba(0,0,0,.85),
+
+        0 0 12px rgba(120,225,255,.40);
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+.empty-state p {
+
+    color: #9CC7D7;
+
+    line-height: 1.7;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,.70);
+
+    position: relative;
+
+    z-index: 5;
+}
+
+.diary-upload-section {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.upload-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-decoration: none;
+}
+
+.diary-form-actions {
+  display: flex !important;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.diary-form-actions button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+}
+
+#save-diary-btn,
+#cancel-diary-btn {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+/* ==========================================================================
+   ❄️🌌 DARK FROZEN PREMIUM CALENDAR
+========================================================================== */
+
+
+/*==================================================*
+* ❄️ CALENDAR TOOLBAR
+*==================================================*/
+
+.cal-toolbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 18px;
+
+    padding: 15px 18px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18, 65, 91, .62),
+            rgba(4, 22, 43, .82)
+        );
+
+    border:
+        1px solid rgba(130,225,255,.22);
+
+    box-shadow:
+
+        0 10px 25px rgba(0,0,0,.30),
+
+        inset 0 1px rgba(255,255,255,.10);
+}
+
+
+/*==================================================*
+* 📅 CALENDAR GRID
+*==================================================*/
+
+.cal-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(7, 1fr);
+
+    gap: 9px;
+}
+
+
+/*==================================================*
+* ❄️ DAYS OF WEEK
+*==================================================*/
+
+.cal-dow {
+
+    text-align: center;
+
+    font-size: .75rem;
+
+    font-weight: 800;
+
+    color: #8FC8DC;
+
+    padding-bottom: 8px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 8px rgba(100,220,255,.25);
+}
+
+
+/*==================================================*
+* 💎 CALENDAR DAY
+*==================================================*/
+
+.cal-day {
+
+    min-height: 84px;
+
+    border-radius: var(--radius-sm);
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(18, 66, 91, .68),
+            rgba(4, 25, 47, .86)
+        );
+
+    padding: 9px;
+
+    font-size: .8rem;
+
+    position: relative;
+
+    cursor: pointer;
+
+    transition:
+        all .3s ease;
+
+    border:
+        1px solid rgba(120,220,255,.20);
+
+    box-shadow:
+
+        0 7px 18px rgba(0,0,0,.28),
+
+        inset 0 1px rgba(255,255,255,.08);
+
+    overflow: hidden;
+}
+
+
+/* Diamond reflection */
+
+.cal-day::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            transparent 30%,
+            rgba(150,235,255,.045) 31%,
+            transparent 32%
+        );
+
+    pointer-events: none;
+}
+
+
+/* Hover */
+
+.cal-day:hover {
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(28, 91, 119, .78),
+            rgba(7, 34, 61, .92)
+        );
+
+    transform:
+        translateY(-3px)
+        scale(1.015);
+
+    border-color:
+        rgba(130,235,255,.55);
+
+    box-shadow:
+
+        0 12px 25px rgba(0,0,0,.40),
+
+        0 0 18px rgba(60,200,255,.16);
+}
+
+
+/* Empty */
+
+.cal-day.empty {
+
+    background:
+        rgba(2, 15, 30, .20);
+
+    border-color:
+        rgba(100,180,210,.06);
+
+    cursor: default;
+
+    box-shadow: none;
+}
+
+
+.cal-day.empty:hover {
+
+    transform: none;
+
+    background:
+        rgba(2, 15, 30, .20);
+
+    border-color:
+        rgba(100,180,210,.06);
+
+    box-shadow: none;
+}
+
+
+/*==================================================*
+* 💎 TODAY
+*==================================================*/
+
+.cal-day.today {
+
+    border:
+        2px solid #72E2FF;
+
+    font-weight: 800;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(27, 105, 139, .82),
+            rgba(5, 35, 62, .94)
+        );
+
+    box-shadow:
+
+        0 0 12px rgba(80,210,255,.40),
+
+        0 0 28px rgba(60,190,255,.16),
+
+        inset 0 1px rgba(255,255,255,.20);
+
+    animation:
+        todayGlow 3s ease-in-out infinite;
+}
+
+
+@keyframes todayGlow {
+
+    0%,
+    100% {
+
+        box-shadow:
+
+            0 0 10px rgba(80,210,255,.35),
+
+            0 0 22px rgba(60,190,255,.12);
+    }
+
+    50% {
+
+        box-shadow:
+
+            0 0 18px rgba(80,220,255,.60),
+
+            0 0 35px rgba(60,190,255,.22);
+    }
+}
+
+
+/*==================================================*
+* 📅 DAY NUMBER
+*==================================================*/
+
+.cal-day-num {
+
+    font-weight: 800;
+
+    color: #E9FAFF;
+
+    text-shadow:
+
+        0 1px 4px rgba(0,0,0,.80),
+
+        0 0 6px rgba(120,225,255,.20);
+}
+
+
+/*==================================================*
+* 🔵 EVENT DOT
+*==================================================*/
+
+.cal-event-dot {
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    display: inline-block;
+
+    margin-right: 3px;
+
+    background:
+        #79E8FF;
+
+    box-shadow:
+
+        0 0 7px #79E8FF,
+
+        0 0 15px rgba(80,210,255,.45);
+}
+
+
+/*==================================================*
+* 📌 MINI EVENTS
+*==================================================*/
+
+.cal-events-mini {
+
+    margin-top: 5px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+
+.cal-events-mini span {
+
+    font-size: .65rem;
+
+    display: block;
+
+    padding: 2px 6px;
+
+    border-radius: 6px;
+
+    color: #EFFFFF;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(30, 112, 145, .75),
+            rgba(20, 65, 105, .85)
+        );
+
+    border:
+        1px solid rgba(130,225,255,.18);
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,.70);
+
+    box-shadow:
+        0 0 8px rgba(60,200,255,.10);
+}
+
+
+/* ==========================================================================
+   ❄️🌌 FROZEN PREMIUM PROFILE
+========================================================================== */
+
+
+/*==================================================*
+* 💎 PROFILE HEADER
+*==================================================*/
+
+.profile-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+    flex-wrap: wrap;
+
+    padding: 30px;
+
+    border-radius: 30px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(18, 68, 94, .76),
+            rgba(4, 23, 44, .92)
+        );
+
+    backdrop-filter:
+        blur(30px);
+
+    -webkit-backdrop-filter:
+        blur(30px);
+
+    border:
+        1px solid rgba(135,230,255,.32);
+
+    box-shadow:
+
+        0 22px 50px rgba(0,0,0,.45),
+
+        0 0 28px rgba(0,180,255,.10),
+
+        inset 0 1px 2px rgba(235,255,255,.18);
+
+    animation:
+        profileFade .8s ease;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+@keyframes profileFade {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(40px)
+            scale(.97);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/*==================================================*
+* ✨ PROFILE CRYSTAL SHINE
+*==================================================*/
+
+.profile-header::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -160%;
+
+    left: -70%;
+
+    width: 45%;
+
+    height: 420%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.07),
+            rgba(190,245,255,.28),
+            transparent
+        );
+
+    transform:
+        rotate(25deg);
+
+    animation:
+        profileShine 8s ease-in-out infinite;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+@keyframes profileShine {
+
+    0%,
+    55% {
+
+        left: -70%;
+
+        opacity: 0;
+    }
+
+    68% {
+
+        opacity: 1;
+    }
+
+    100% {
+
+        left: 160%;
+
+        opacity: 0;
+    }
+}
+
+
+/*==================================================*
+* 👤 PROFILE AVATAR WRAPPER
+*==================================================*/
+
+.profile-avatar-wrap {
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+/*==================================================*
+* 💎 PROFILE AVATAR
+*==================================================*/
+
+.profile-avatar {
+
+    width: 130px;
+
+    height: 130px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border:
+        4px solid rgba(175,240,255,.72);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #174C6A,
+            #267FA5,
+            #0C2948
+        );
+
+    box-shadow:
+
+        0 0 18px rgba(0,180,255,.35),
+
+        0 0 38px rgba(0,180,255,.18),
+
+        inset 0 0 15px rgba(210,250,255,.15);
+
+    transition:
+        .5s;
+
+    animation:
+        avatarFloat 4s ease-in-out infinite;
+}
+
+
+.profile-avatar:hover {
+
+    transform:
+        scale(1.08)
+        rotate(5deg);
+
+    border-color:
+        #A8F2FF;
+
+    box-shadow:
+
+        0 0 25px rgba(0,200,255,.60),
+
+        0 0 50px rgba(0,180,255,.25);
+}
+
+
+@keyframes avatarFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-10px);
+    }
+}
+
+
+/*==================================================*
+* ✏️ AVATAR EDIT BUTTON
+*==================================================*/
+
+.avatar-edit-btn {
+
+    position: absolute;
+
+    bottom: 6px;
+
+    right: 6px;
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border:
+        3px solid #0B2943;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #287D9E,
+            #12527C,
+            #0B3157
+        );
+
+    color: #EFFFFF;
+
+    cursor: pointer;
+
+    transition: .35s;
+
+    box-shadow:
+
+        0 0 15px rgba(0,180,255,.40),
+
+        inset 0 1px rgba(255,255,255,.20);
+
+    z-index: 10;
+}
+
+
+.avatar-edit-btn:hover {
+
+    transform:
+        rotate(180deg)
+        scale(1.15);
+
+    border-color:
+        #A7F1FF;
+
+    box-shadow:
+
+        0 0 25px rgba(0,180,255,.65),
+
+        0 0 40px rgba(80,210,255,.20);
+}
+
+
+/*==================================================*
+* 📝 PROFILE TEXT
+*==================================================*/
+
+.profile-header h2 {
+
+    font-family:
+        var(--font-display);
+
+    font-size: 2rem;
+
+    font-weight: 800;
+
+    color: #F0FCFF;
+
+    text-shadow:
+
+        0 2px 5px rgba(0,0,0,.85),
+
+        0 0 15px rgba(120,220,255,.55);
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+.profile-header p {
+
+    color: #B9DDE8;
+
+    font-size: .95rem;
+
+    margin-top: 8px;
+
+    line-height: 1.7;
+
+    text-shadow:
+        0 1px 4px rgba(0,0,0,.70);
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+/*==================================================*
+* 💎 PROFILE CONTENT
+*==================================================*/
+
+.profile-header > * {
+
+    position: relative;
+
+    z-index: 5;
+}
+```css
+/* ==========================================
+   ❄️🌌 DARK FROZEN PREMIUM TOAST
+========================================== */
+
+#toast-container {
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    z-index: 9999;
+
+    pointer-events: none;
+}
+
+
+/*==================================================*
+* 💎 TOAST
+*==================================================*/
+
+.toast {
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 280px;
+
+    max-width: 360px;
+
+    padding: 17px 22px;
+
+    color: #F2FCFF;
+
+    font-size: .9rem;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    border-radius: 20px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(19, 73, 98, .88),
+            rgba(5, 28, 51, .94)
+        );
+
+    backdrop-filter: blur(28px);
+
+    -webkit-backdrop-filter: blur(28px);
+
+    border:
+        1px solid rgba(135,230,255,.30);
+
+    box-shadow:
+
+        0 18px 40px rgba(0,0,0,.45),
+
+        0 0 22px rgba(0,180,255,.12),
+
+        inset 0 1px rgba(235,255,255,.16);
+
+    animation:
+        toastSlide .45s ease,
+        toastFloat 4s ease-in-out infinite;
+
+    pointer-events: auto;
+
+    text-shadow:
+        0 1px 4px rgba(0,0,0,.85);
+}
+
+
+/*==================================================*
+* ✨ CRYSTAL DIAGONAL SHINE
+*==================================================*/
+
+.toast::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -150%;
+
+    left: -60%;
+
+    width: 45%;
+
+    height: 400%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.05),
+            rgba(185,245,255,.28),
+            rgba(255,255,255,.06),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    animation:
+        toastShine 6s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+@keyframes toastShine {
+
+    0% {
+
+        left: -70%;
+
+        opacity: 0;
+    }
+
+    25% {
+
+        opacity: 1;
+    }
+
+    55% {
+
+        left: 150%;
+
+        opacity: 0;
+    }
+
+    100% {
+
+        left: 150%;
+
+        opacity: 0;
+    }
+}
+
+
+/*==================================================*
+* ❄️ TOP CRYSTAL LINE
+*==================================================*/
+
+.toast::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 12%;
+
+    width: 76%;
+
+    height: 1px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(190,245,255,.75),
+            transparent
+        );
+
+    box-shadow:
+        0 0 8px rgba(120,225,255,.45);
+
+    pointer-events: none;
+}
+
+
+/*==================================================*
+* 🟢 SUCCESS
+*==================================================*/
+
+.toast.success {
+
+    border-left:
+        5px solid #55F5C7;
+
+    box-shadow:
+
+        0 18px 40px rgba(0,0,0,.45),
+
+        0 0 22px rgba(83,247,198,.20),
+
+        inset 0 0 18px rgba(83,247,198,.04);
+}
+
+
+.toast.success i {
+
+    color: #69FFD4;
+
+    text-shadow:
+
+        0 0 8px #53F7C6,
+
+        0 0 18px rgba(83,247,198,.55);
+}
+
+
+/*==================================================*
+* 🔴 ERROR
+*==================================================*/
+
+.toast.error {
+
+    border-left:
+        5px solid #FF719E;
+
+    box-shadow:
+
+        0 18px 40px rgba(0,0,0,.45),
+
+        0 0 22px rgba(255,100,150,.20),
+
+        inset 0 0 18px rgba(255,100,150,.04);
+}
+
+
+.toast.error i {
+
+    color: #FF8FB5;
+
+    text-shadow:
+
+        0 0 8px #FF719E,
+
+        0 0 18px rgba(255,100,150,.55);
+}
+
+
+/*==================================================*
+* 🟡 WARNING
+*==================================================*/
+
+.toast.warning {
+
+    border-left:
+        5px solid #FFD766;
+
+    box-shadow:
+
+        0 18px 40px rgba(0,0,0,.45),
+
+        0 0 22px rgba(255,215,106,.20),
+
+        inset 0 0 18px rgba(255,215,106,.04);
+}
+
+
+.toast.warning i {
+
+    color: #FFE58A;
+
+    text-shadow:
+
+        0 0 8px #FFD766,
+
+        0 0 18px rgba(255,215,106,.55);
+}
+
+
+/*==================================================*
+* 🔵 INFO
+*==================================================*/
+
+.toast.info {
+
+    border-left:
+        5px solid #63D9FF;
+
+    box-shadow:
+
+        0 18px 40px rgba(0,0,0,.45),
+
+        0 0 25px rgba(99,217,255,.22),
+
+        inset 0 0 18px rgba(99,217,255,.05);
+}
+
+
+.toast.info i {
+
+    color: #7CE6FF;
+
+    text-shadow:
+
+        0 0 8px #63D9FF,
+
+        0 0 20px rgba(99,217,255,.60);
+}
+
+
+/*==================================================*
+* ✨ TOAST TEXT
+*==================================================*/
+
+.toast span,
+.toast p {
+
+    position: relative;
+
+    z-index: 2;
+
+    color: #ECFAFF;
+
+    text-shadow:
+
+        0 1px 4px rgba(0,0,0,.90),
+
+        0 0 8px rgba(130,225,255,.12);
+}
+
+
+/*==================================================*
+* 💎 HOVER
+*==================================================*/
+
+.toast:hover {
+
+    transform:
+        translateY(-6px)
+        scale(1.025);
+
+    border-color:
+        rgba(150,235,255,.60);
+
+    box-shadow:
+
+        0 22px 45px rgba(0,0,0,.52),
+
+        0 0 28px rgba(80,210,255,.25);
+}
+
+
+/*==================================================*
+* ❄️ ICON FLOAT
+*==================================================*/
+
+.toast i {
+
+    position: relative;
+
+    z-index: 3;
+
+    font-size: 19px;
+
+    flex-shrink: 0;
+
+    animation:
+        toastIconFloat 3s ease-in-out infinite;
+}
+
+
+@keyframes toastIconFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+    50% {
+
+        transform:
+            translateY(-3px)
+            scale(1.08);
+    }
+}
+
+
+/*==================================================*
+* 🌌 SLIDE ANIMATION
+*==================================================*/
+
+@keyframes toastSlide {
+
+    from {
+
+        transform:
+            translateX(120%)
+            scale(.94);
+
+        opacity: 0;
+    }
+
+    to {
+
+        transform:
+            translateX(0)
+            scale(1);
+
+        opacity: 1;
+    }
+}
+
+
+/*==================================================*
+* ❄️ FLOATING
+*==================================================*/
+
+@keyframes toastFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-4px);
+    }
+}
+
+
+/*==================================================*
+* 📱 MOBILE
+*==================================================*/
+
+@media (max-width:600px) {
+
+    #toast-container {
+
+        left: 15px;
+
+        right: 15px;
+
+        bottom: 18px;
+    }
+
+    .toast {
+
+        min-width: 0;
+
+        width: 100%;
+
+        max-width: none;
+
+        padding:
+            15px 18px;
+
+        font-size: .86rem;
+    }
+}
+
+
+```css
+/* ==========================================
+   ❄️🌌 DARK FROZEN PREMIUM UTILITY
+========================================== */
+
+
+/*==================================================*
+* FLEX
+*==================================================*/
+
+.flex {
+    display: flex;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/*==================================================*
+* GAPS
+*==================================================*/
+
+.gap-8  { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.gap-20 { gap: 20px; }
+.gap-24 { gap: 24px; }
+
+
+/*==================================================*
+* MARGINS
+*==================================================*/
+
+.mt-8  { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+
+.mb-8  { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+
+
+/*==================================================*
+* WIDTH
+*==================================================*/
+
+.w-full {
+    width: 100%;
+}
+
+
+/*==================================================*
+* HIDDEN
+*==================================================*/
+
+.hidden {
+    display: none !important;
+}
+
+
+/*==================================================*
+* TEXT
+*==================================================*/
+
+.text-center {
+    text-align: center;
+}
+
+.muted {
+
+    color: #A9D4E2;
+
+    opacity: .95;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,.75);
+}
+
+
+/*==================================================*
+* ✨ FROZEN TEXT GLOW
+*==================================================*/
+
+.glow {
+
+    color: #E8FAFF;
+
+    text-shadow:
+
+        0 0 8px rgba(110,220,255,.75),
+
+        0 0 18px rgba(80,190,255,.40),
+
+        0 2px 5px rgba(0,0,0,.70);
+}
+
+
+/*==================================================*
+* 💎 DARK FROZEN GLASS UTILITY
+*==================================================*/
+
+.glass {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(17,67,92,.72),
+            rgba(4,24,45,.90)
+        );
+
+    backdrop-filter:
+        blur(28px);
+
+    -webkit-backdrop-filter:
+        blur(28px);
+
+    border:
+        1px solid rgba(130,225,255,.25);
+
+    border-radius:
+        24px;
+
+    box-shadow:
+
+        0 15px 35px rgba(0,0,0,.35),
+
+        0 0 20px rgba(0,180,255,.08),
+
+        inset 0 1px rgba(235,255,255,.14);
+}
+
+
+/* Crystal shine */
+
+.glass::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -160%;
+
+    left: -70%;
+
+    width: 45%;
+
+    height: 420%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.04),
+            rgba(185,245,255,.20),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    animation:
+        utilityShine 8s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+@keyframes utilityShine {
+
+    0%,
+    60% {
+
+        left: -70%;
+
+        opacity: 0;
+    }
+
+    72% {
+
+        opacity: 1;
+    }
+
+    100% {
+
+        left: 160%;
+
+        opacity: 0;
+    }
+}
+
+
+/*==================================================*
+* ❄️ PREMIUM LOADER
+*==================================================*/
+
+.loader {
+
+    width: 30px;
+
+    height: 30px;
+
+    border:
+        4px solid rgba(130,220,245,.12);
+
+    border-top:
+        4px solid #67DFFF;
+
+    border-right:
+        4px solid #2AAFE0;
+
+    border-radius: 50%;
+
+    box-shadow:
+
+        0 0 10px rgba(100,220,255,.35),
+
+        0 0 22px rgba(60,190,255,.15);
+
+    animation:
+
+        spin .8s linear infinite,
+
+        glowPulse 1.8s ease-in-out infinite;
+}
+
+
+@keyframes spin {
+
+    to {
+        transform:
+            rotate(360deg);
+    }
+}
+
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+
+        box-shadow:
+
+            0 0 8px rgba(115,220,255,.25),
+
+            0 0 16px rgba(60,190,255,.10);
+    }
+
+    50% {
+
+        box-shadow:
+
+            0 0 18px rgba(115,220,255,.65),
+
+            0 0 32px rgba(60,190,255,.25);
+    }
+}
+
+
+/*==================================================*
+* ❄️ DARK FROZEN RESPONSIVE
+*==================================================*/
+
+
+/*========================================*
+  TABLET
+========================================*/
+
+@media (max-width:1024px) {
+
+    .two-col {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+
+    .stat-grid {
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+        gap: 20px;
+    }
+
+
+    .chart-wrap {
+
+        height: 280px;
+    }
+}
+
+
+/*========================================*
+  MOBILE SIDEBAR
+========================================*/
+
+@media (max-width:860px) {
+
+    .sidebar {
+
+        display: none;
+    }
+
+
+    /*--------------------------------------*
+      OPEN SIDEBAR
+    *--------------------------------------*/
+
+    .app-shell.nav-open .sidebar {
+
+        display: flex;
+
+        position: fixed;
+
+        top: 15px;
+
+        left: 15px;
+
+        width: 260px;
+
+        height:
+            calc(100vh - 30px);
+
+        padding:
+            25px 18px;
+
+        border-radius: 27px;
+
+        background:
+
+            linear-gradient(
+                145deg,
+                rgba(13,57,82,.94),
+                rgba(3,20,40,.97)
+            );
+
+        backdrop-filter:
+            blur(30px);
+
+        -webkit-backdrop-filter:
+            blur(30px);
+
+        border:
+            1px solid rgba(125,225,255,.35);
+
+        box-shadow:
+
+            0 25px 60px rgba(0,0,0,.60),
+
+            0 0 30px rgba(0,180,255,.16),
+
+            inset 0 1px rgba(235,255,255,.15);
+
+        animation:
+            frozenSlide .45s ease;
+
+        z-index: 999;
+
+        overflow: hidden;
+    }
+
+
+    /*--------------------------------------*
+      SIDEBAR CRYSTAL SHINE
+    *--------------------------------------*/
+
+    .app-shell.nav-open .sidebar::before {
+
+        content: "";
+
+        position: absolute;
+
+        top: -160%;
+
+        left: -70%;
+
+        width: 45%;
+
+        height: 420%;
+
+        background:
+
+            linear-gradient(
+                90deg,
+                transparent,
+                rgba(190,245,255,.22),
+                transparent
+            );
+
+        transform: rotate(25deg);
+
+        animation:
+            mobileSidebarShine 7s linear infinite;
+
+        pointer-events: none;
+    }
+
+
+    @keyframes mobileSidebarShine {
+
+        from {
+            left: -70%;
+        }
+
+        to {
+            left: 170%;
+        }
+    }
+
+
+    /*--------------------------------------*
+      SIDEBAR SLIDE
+    *--------------------------------------*/
+
+    @keyframes frozenSlide {
+
+        from {
+
+            transform:
+                translateX(-120%)
+                scale(.96);
+
+            opacity: 0;
+        }
+
+        to {
+
+            transform:
+                translateX(0)
+                scale(1);
+
+            opacity: 1;
+        }
+    }
+
+
+    /*--------------------------------------*
+      MOBILE TOPBAR
+    *--------------------------------------*/
+
+    .mobile-topbar {
+
+        display: flex;
+
+        justify-content:
+            space-between;
+
+        align-items:
+            center;
+
+        gap: 15px;
+
+        padding:
+            15px 20px;
+
+        border-radius:
+            20px;
+
+        background:
+
+            linear-gradient(
+                145deg,
+                rgba(17,69,95,.78),
+                rgba(4,25,46,.92)
+            );
+
+        backdrop-filter:
+            blur(25px);
+
+        -webkit-backdrop-filter:
+            blur(25px);
+
+        border:
+            1px solid rgba(130,225,255,.25);
+
+        box-shadow:
+
+            0 12px 30px rgba(0,0,0,.35),
+
+            0 0 18px rgba(0,180,255,.10),
+
+            inset 0 1px rgba(255,255,255,.12);
+
+        margin-bottom:
+            20px;
+
+        color:
+            #EAFBFF;
+    }
+
+
+    /*--------------------------------------*
+      MAIN CONTENT
+    *--------------------------------------*/
+
+    .main-content {
+
+        padding:
+            20px;
+    }
+
+
+    /*--------------------------------------*
+      MOBILE BACKDROP
+    *--------------------------------------*/
+
+    .nav-backdrop {
+
+        display: none;
+
+        position: fixed;
+
+        inset: 0;
+
+        background:
+            rgba(1,12,25,.72);
+
+        backdrop-filter:
+            blur(8px);
+
+        -webkit-backdrop-filter:
+            blur(8px);
+
+        z-index: 998;
+    }
+
+
+    .app-shell.nav-open .nav-backdrop {
+
+        display: block;
+
+        animation:
+            backdropFade .3s ease;
+    }
+
+
+    @keyframes backdropFade {
+
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+}
+
+
+/*========================================*
+  SMALL MOBILE
+========================================*/
+
+@media (max-width:560px) {
+
+    .stat-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .goal-grid,
+    .diary-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .tx-item {
+
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+    }
+
+
+    .topbar {
+
+        flex-direction:
+            column;
+
+        text-align:
+            center;
+
+        gap: 18px;
+    }
+
+
+    .topbar h1 {
+
+        font-size:
+            1.4rem;
+    }
+
+
+    .avatar {
+
+        width: 70px;
+
+        height: 70px;
+    }
+
+
+    .auth-card {
+
+        padding:
+            28px 20px;
+    }
+
+
+    .chart-wrap {
+
+        height:
+            240px;
+    }
+
+
+    .cal-grid {
+
+        gap: 5px;
+    }
+
+
+    .cal-day {
+
+        min-height:
+            65px;
+
+        padding:
+            6px;
+
+        font-size:
+            .72rem;
+
+        border-radius:
+            13px;
+    }
+
+
+    .cal-events-mini span {
+
+        font-size:
+            .58rem;
+
+        padding:
+            2px 4px;
+    }
+
+
+    .profile-header {
+
+        padding:
+            24px;
+
+        justify-content:
+            center;
+
+        text-align:
+            center;
+    }
+
+
+    .profile-header h2 {
+
+        font-size:
+            1.55rem;
+    }
+}
+
+
+/*========================================*
+  EXTRA SMALL
+========================================*/
+
+@media (max-width:400px) {
+
+    .btn {
+
+        width:
+            100%;
+    }
+
+
+    .stat-card {
+
+        padding:
+            18px;
+    }
+
+
+    .stat-value {
+
+        font-size:
+            1.4rem;
+    }
+
+
+    .main-content {
+
+        padding:
+            14px;
+    }
+
+
+    .mobile-topbar {
+
+        padding:
+            13px 15px;
+    }
+
+
+    .cal-day {
+
+        min-height:
+            55px;
+
+        padding:
+            5px;
+
+        border-radius:
+            10px;
+    }
+
+
+    .cal-day-num {
+
+        font-size:
+            .72rem;
+    }
+
+
+    .cal-events-mini {
+
+        display:
+            none;
+    }
+
+
+    .profile-avatar {
+
+        width:
+            105px;
+
+        height:
+            105px;
+    }
+}
+
+```css
+/* ================================
+   ❄️🌌 DARK FROZEN PREMIUM EXTRA EFFECTS
+================================ */
+
+
+/*==================================================*
+* 💎 MODAL + GOAL CARD BASE
+*==================================================*/
+
+.modal-box,
+.goal-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(17,68,94,.82),
+            rgba(4,24,45,.94)
+        );
+
+    backdrop-filter:
+        blur(28px);
+
+    -webkit-backdrop-filter:
+        blur(28px);
+
+    border:
+        1px solid rgba(130,225,255,.28);
+
+    box-shadow:
+
+        0 20px 45px rgba(0,0,0,.45),
+
+        0 0 22px rgba(0,180,255,.10),
+
+        inset 0 1px rgba(235,255,255,.15);
+
+}
+
+
+/*==================================================*
+* ✨ CRYSTAL SHINE
+*==================================================*/
+
+.modal-box::before,
+.goal-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -160%;
+
+    left: -70%;
+
+    width: 45%;
+
+    height: 420%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.04),
+            rgba(190,245,255,.22),
+            transparent
+        );
+
+    transform:
+        rotate(25deg);
+
+    animation:
+        cardCrystalShine 8s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+
+@keyframes cardCrystalShine {
+
+    0%,
+    60% {
+
+        left: -70%;
+
+        opacity: 0;
+    }
+
+    72% {
+
+        opacity: 1;
+    }
+
+    100% {
+
+        left: 160%;
+
+        opacity: 0;
+    }
+}
+
+
+/*==================================================*
+* 🎯 GOAL CARD
+*==================================================*/
+
+.goal-card {
+
+    transition:
+        transform .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+
+    animation:
+        iceGoalGlow 5s ease-in-out infinite;
+}
+
+
+.goal-card:hover {
+
+    transform:
+        translateY(-9px)
+        scale(1.02);
+
+    border-color:
+        rgba(135,235,255,.60);
+
+    box-shadow:
+
+        0 28px 55px rgba(0,0,0,.50),
+
+        0 0 28px rgba(60,205,255,.22),
+
+        inset 0 1px rgba(235,255,255,.20);
+}
+
+
+/*==================================================*
+* 📝 GOAL TITLE
+*==================================================*/
+
+.goal-title {
+
+    color:
+        #E9FAFF;
+
+    font-family:
+        var(--font-display);
+
+    font-weight:
+        800;
+
+    text-shadow:
+
+        0 1px 4px rgba(0,0,0,.85),
+
+        0 0 10px rgba(100,220,255,.30);
+}
+
+
+/*==================================================*
+* 📅 GOAL DATE
+*==================================================*/
+
+.goal-date {
+
+    color:
+        #8FBCCC;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,.70);
+}
+
+
+/*==================================================*
+* ❄️ GOAL TABS
+*==================================================*/
+
+.goal-tab {
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(20,76,101,.68),
+            rgba(5,30,50,.82)
+        );
+
+    color:
+        #A8D4E1;
+
+    border:
+        1px solid rgba(125,220,250,.22);
+
+    box-shadow:
+
+        0 7px 18px rgba(0,0,0,.25),
+
+        inset 0 1px rgba(255,255,255,.08);
+
+    transition:
+        .35s;
+
+    position:
+        relative;
+
+    overflow:
+        hidden;
+}
+
+
+.goal-tab:hover {
+
+    transform:
+        translateY(-3px);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #17617F,
+            #168DB8
+        );
+
+    border-color:
+        #76E5FF;
+
+    color:
+        #F2FCFF;
+
+    box-shadow:
+
+        0 10px 25px rgba(0,180,255,.25),
+
+        0 0 18px rgba(80,210,255,.18);
+}
+
+
+/* Active */
+
+.goal-tab.active {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #12506D,
+            #168BC0,
+            #0D6E9F
+        );
+
+    color:
+        #FFFFFF;
+
+    border-color:
+        rgba(140,235,255,.65);
+
+    box-shadow:
+
+        0 10px 25px rgba(0,170,255,.30),
+
+        0 0 20px rgba(80,215,255,.20);
+}
+
+
+/*==================================================*
+* 📊 PROGRESS TRACK
+*==================================================*/
+
+.progress-track {
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(2,20,37,.85),
+            rgba(11,45,64,.75)
+        );
+
+    border:
+        1px solid rgba(110,210,240,.15);
+
+    box-shadow:
+
+        inset 0 2px 5px rgba(0,0,0,.45),
+
+        0 0 8px rgba(0,180,255,.06);
+
+    overflow:
+        hidden;
+}
+
+
+/*==================================================*
+* 💎 PROGRESS FILL
+*==================================================*/
+
+.progress-fill {
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #195D7B,
+            #3CCEF2,
+            #78E8FF
+        );
+
+    box-shadow:
+
+        0 0 10px rgba(60,210,255,.45),
+
+        0 0 22px rgba(40,180,255,.20);
+
+    position:
+        relative;
+
+    overflow:
+        hidden;
+}
+
+
+/* Progress crystal shine */
+
+.progress-fill::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -80%;
+
+    width: 60%;
+
+    height: 100%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.55),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    animation:
+        progressShine 3.5s linear infinite;
+}
+
+
+@keyframes progressShine {
+
+    from {
+        left: -80%;
+    }
+
+    to {
+        left: 160%;
+    }
+}
+
+
+/*==================================================*
+* 📈 PROGRESS PERCENTAGE
+*==================================================*/
+
+.progress-pct {
+
+    color:
+        #A9E5F5;
+
+    text-shadow:
+
+        0 0 8px rgba(90,215,255,.30);
+}
+
+
+/*==================================================*
+* ❄️ MODAL CLOSE
+*==================================================*/
+
+.modal-close {
+
+    transition:
+        .35s;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #174E6A,
+            #0C304E
+        );
+
+    color:
+        #BCEFFF;
+
+    border:
+        1px solid rgba(120,225,255,.28);
+
+    box-shadow:
+
+        0 5px 15px rgba(0,0,0,.30),
+
+        0 0 10px rgba(0,180,255,.10);
+}
+
+
+.modal-close:hover {
+
+    transform:
+        rotate(180deg)
+        scale(1.08);
+
+    background:
+        linear-gradient(
+            135deg,
+            #2C9BC7,
+            #11658D
+        );
+
+    color:
+        #FFFFFF;
+
+    border-color:
+        #8DEBFF;
+
+    box-shadow:
+
+        0 0 18px rgba(70,210,255,.45);
+}
+
+
+/*==================================================*
+* 💎 MODAL HEAD
+*==================================================*/
+
+.modal-head h2,
+.modal-head h3 {
+
+    color:
+        #ECFAFF;
+
+    text-shadow:
+
+        0 1px 5px rgba(0,0,0,.85),
+
+        0 0 12px rgba(100,220,255,.35);
+}
+
+
+/*==================================================*
+* ❄️ ICE GLOW
+*==================================================*/
+
+@keyframes iceGoalGlow {
+
+    0%,
+    100% {
+
+        box-shadow:
+
+            0 20px 45px rgba(0,0,0,.40),
+
+            0 0 14px rgba(80,210,255,.08),
+
+            inset 0 1px rgba(235,255,255,.12);
+    }
+
+    50% {
+
+        box-shadow:
+
+            0 22px 48px rgba(0,0,0,.45),
+
+            0 0 25px rgba(80,210,255,.18),
+
+            0 0 45px rgba(40,180,255,.08),
+
+            inset 0 1px rgba(235,255,255,.16);
+    }
+}
+
+
+/*==================================================*
+* ✨ CHECKLIST
+*==================================================*/
+
+.check-item {
+
+    color:
+        #D8F2FA;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,.70);
+}
+
+
+.check-item input {
+
+    accent-color:
+        #48D8FF;
+
+    filter:
+        drop-shadow(0 0 5px rgba(70,215,255,.35));
+}
+
+
+.check-item.done span {
+
+    color:
+        #7198A8;
+}
+
+
+/*==================================================*
+* 💎 CHECKLIST ADD INPUT
+*==================================================*/
+
+.checklist-add input {
+
+    background:
+
+        rgba(4,28,48,.72);
+
+    color:
+        #EAFBFF;
+
+    border:
+        1px solid rgba(120,220,245,.22);
+
+    border-radius:
+        14px;
+
+    outline:
+        none;
+
+    transition:
+        .3s;
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.08);
+}
+
+
+.checklist-add input::placeholder {
+
+    color:
+        #6F9BAB;
+}
+
+
+.checklist-add input:focus {
+
+    border-color:
+        #68DFFF;
+
+    box-shadow:
+
+        0 0 0 3px rgba(70,210,255,.10),
+
+        0 0 16px rgba(70,210,255,.20);
+}
+
+
+/*==================================================*
+* 📱 MOBILE GOALS
+*==================================================*/
+
+@media (max-width:560px) {
+
+    .goal-tabs {
+
+        overflow-x: auto;
+
+        padding-bottom: 5px;
+
+        scrollbar-width: thin;
+    }
+
+    .goal-tab {
+
+        flex-shrink: 0;
+    }
+
+    .goal-card {
+
+        border-radius: 23px;
+    }
+
+    .modal-box {
+
+        border-radius: 24px;
+
+        padding: 22px;
+    }
+}
+/* ================================
+   DIARY BUTTON FIX
+   ================================ */
+
+.diary-form-actions {
+    position: relative;
+    display: flex !important;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    z-index: 20;
+}
+
+.diary-form-actions .btn {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 140px;
+    padding: 13px 22px;
+
+    border-radius: 16px;
+    cursor: pointer;
+
+    color: #ecfcff;
+    font-weight: 700;
+
+    border: 1px solid rgba(120,225,255,.40);
+
+    background: linear-gradient(
+        135deg,
+        rgba(20,100,145,.75),
+        rgba(10,35,75,.90)
+    );
+}
+
+.diary-form-actions .btn-primary {
+    background: linear-gradient(
+        135deg,
+        #126a91,
+        #173d78,
+        #10244f
+    ) !important;
+}
+
+.diary-upload-grid {
+    position: relative;
+    z-index: 20;
+}
+
+.upload-btn {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 20;
+}

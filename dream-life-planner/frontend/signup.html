@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dream Life Planner — Sign Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card glass">
+    <div class="auth-logo"><i class="fa-solid fa-spa"></i> Dream Life Planner</div>
+    <p class="auth-sub">Create your account and start planning your dream life ✨</p>
+
+    <div class="auth-error" id="error-box"></div>
+
+    <form class="auth-form" id="signup-form">
+      <div class="field">
+        <label for="name">Full Name</label>
+        <div class="input-icon-wrap">
+          <i class="fa-solid fa-user"></i>
+          <input class="input" type="text" id="name" placeholder="Your name" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="input-icon-wrap">
+          <i class="fa-solid fa-envelope"></i>
+          <input class="input" type="email" id="email" placeholder="you@example.com" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-icon-wrap">
+          <i class="fa-solid fa-lock"></i>
+          <input class="input" type="password" id="password" placeholder="At least 6 characters" minlength="6" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="initialBalance">Starting Wallet Balance (₹)</label>
+        <div class="input-icon-wrap">
+          <i class="fa-solid fa-wallet"></i>
+          <input class="input" type="number" id="initialBalance" placeholder="e.g. 10000" min="0" value="0" />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="signup-btn">
+        <span id="signup-btn-text">Create Account</span>
+      </button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="index.html">Log in</a></p>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  Auth.redirectIfLoggedIn();
+
+  const form = document.getElementById("signup-form");
+  const errorBox = document.getElementById("error-box");
+  const btn = document.getElementById("signup-btn");
+  const btnText = document.getElementById("signup-btn-text");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorBox.classList.remove("show");
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const initialBalance = Number(document.getElementById("initialBalance").value) || 0;
+
+    btn.disabled = true;
+    btnText.innerHTML = '<span class="loader"></span>';
+
+    try {
+      const data = await Api.signup({ name, email, password, initialBalance });
+      const { token, ...user } = data;
+      Auth.setSession(user, token);
+      window.location.href = "dashboard.html";
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.classList.add("show");
+      btn.disabled = false;
+      btnText.textContent = "Create Account";
+    }
+  });
+</script>
+</body>
+</html>

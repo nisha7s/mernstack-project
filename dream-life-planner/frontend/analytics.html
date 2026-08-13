@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Analytics — Dream Life Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell" id="app-shell">
+  <main class="main-content">
+    <div class="mobile-topbar">
+      <button class="hamburger" id="hamburger-btn"><i class="fa-solid fa-bars"></i></button>
+      <div class="auth-logo" style="font-size:1.1rem;"><i class="fa-solid fa-spa"></i> Dream Life</div>
+      <div style="width:42px;"></div>
+    </div>
+
+    <div class="topbar">
+      <div>
+        <h1>Analytics</h1>
+        <p class="greet-sub">See where your money comes from and where it goes</p>
+      </div>
+    </div>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="section-title"><h2>Daily Expense (last 14 days)</h2></div>
+        <div class="chart-wrap"><canvas id="dailyChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="section-title"><h2>Expense by Category</h2></div>
+        <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="two-col mt-24">
+      <div class="card">
+        <div class="section-title"><h2>Weekly Expense (last 8 weeks)</h2></div>
+        <div class="chart-wrap"><canvas id="weeklyChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="section-title"><h2>Monthly Expense (last 6 months)</h2></div>
+        <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="mt-24">
+      <div class="card">
+        <div class="section-title"><h2>Income vs Expense (last 6 months)</h2></div>
+        <div class="chart-wrap" style="height:300px;"><canvas id="incomeExpenseChart"></canvas></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  Auth.requireAuth();
+  mountAppShell("analytics.html");
+
+  const chartFont = { family: "Poppins" };
+  const gridStyle = { color: "rgba(150,110,200,0.08)" };
+
+  function lastNDays(n) {
+    const arr = [];
+    for (let i = n - 1; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      arr.push(d);
+    }
+    return arr;
+  }
+
+  function sameDay(a, b) {
+    return a.toDateString() === new Date(b).toDateString();
+  }
+
+  function startOfWeek(d) {
+    const date = new Date(d);
+    const day = date.getDay();
+    const diff = date.getDate() - day;
+    return new Date(date.setDate(diff));
+  }
+
+  async function loadAnalytics() {
+    try {
+      const [incomes, expenses] = await Promise.all([Api.getIncomes(), Api.getExpenses()]);
+
+      // ---- Daily Expense (last 14 days) ----
+      const days14 = lastNDays(14);
+      const dailyLabels = days14.map((d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }));
+      const dailyData = days14.map((d) =>
+        expenses.filter((e) => sameDay(d, e.date)).reduce((sum, e) => sum + e.amount, 0)
+      );
+      new Chart(document.getElementById("dailyChart"), {
+        type: "bar",
+        data: { labels: dailyLabels, datasets: [{ label: "Expense", data: dailyData, backgroundColor: "#ff9fc7", borderRadius: 8 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { font: chartFont }, grid: { display: false } }, y: { ticks: { font: chartFont }, grid: gridStyle } } },
+      });
+
+      // ---- Expense by Category (doughnut) ----
+      const categories = ["Food", "Travel", "Shopping", "Education", "Medical", "Bills", "Other"];
+      const catTotals = categories.map((c) => expenses.filter((e) => e.category === c).reduce((s, e) => s + e.amount, 0));
+      new Chart(document.getElementById("categoryChart"), {
+        type: "doughnut",
+        data: { labels: categories, datasets: [{ data: catTotals, backgroundColor: categories.map((c) => CATEGORY_COLORS[c]), borderWidth: 0 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { font: chartFont, boxWidth: 12, padding: 12 } } }, cutout: "60%" },
+      });
+
+      // ---- Weekly Expense (last 8 weeks) ----
+      const weeks = [];
+      for (let i = 7; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i * 7);
+        weeks.push(startOfWeek(d));
+      }
+      const weeklyLabels = weeks.map((w) => w.toLocaleDateString("en-IN", { day: "numeric", month: "short" }));
+      const weeklyData = weeks.map((w) => {
+        const end = new Date(w);
+        end.setDate(end.getDate() + 6);
+        return expenses.filter((e) => new Date(e.date) >= w && new Date(e.date) <= end).reduce((s, e) => s + e.amount, 0);
+      });
+      new Chart(document.getElementById("weeklyChart"), {
+        type: "line",
+        data: { labels: weeklyLabels, datasets: [{ label: "Expense", data: weeklyData, borderColor: "#ac8ff0", backgroundColor: "rgba(172,143,240,0.18)", fill: true, tension: 0.4, pointBackgroundColor: "#ac8ff0" }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { font: chartFont }, grid: { display: false } }, y: { ticks: { font: chartFont }, grid: gridStyle } } },
+      });
+
+      // ---- Monthly Expense (last 6 months) ----
+      const months = [];
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date();
+        d.setMonth(d.getMonth() - i);
+        months.push(d);
+      }
+      const monthlyLabels = months.map((m) => m.toLocaleDateString("en-IN", { month: "short", year: "2-digit" }));
+      const monthlyExpenseData = months.map((m) =>
+        expenses.filter((e) => new Date(e.date).getMonth() === m.getMonth() && new Date(e.date).getFullYear() === m.getFullYear())
+          .reduce((s, e) => s + e.amount, 0)
+      );
+      const monthlyIncomeData = months.map((m) =>
+        incomes.filter((inc) => new Date(inc.date).getMonth() === m.getMonth() && new Date(inc.date).getFullYear() === m.getFullYear())
+          .reduce((s, inc) => s + inc.amount, 0)
+      );
+      new Chart(document.getElementById("monthlyChart"), {
+        type: "bar",
+        data: { labels: monthlyLabels, datasets: [{ label: "Expense", data: monthlyExpenseData, backgroundColor: "#7fc2f0", borderRadius: 8 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { font: chartFont }, grid: { display: false } }, y: { ticks: { font: chartFont }, grid: gridStyle } } },
+      });
+
+      // ---- Income vs Expense (last 6 months, grouped bars) ----
+      new Chart(document.getElementById("incomeExpenseChart"), {
+        type: "bar",
+        data: {
+          labels: monthlyLabels,
+          datasets: [
+            { label: "Income", data: monthlyIncomeData, backgroundColor: "#8fd6b0", borderRadius: 8 },
+            { label: "Expense", data: monthlyExpenseData, backgroundColor: "#ff9fc7", borderRadius: 8 },
+          ],
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: chartFont } } }, scales: { x: { ticks: { font: chartFont }, grid: { display: false } }, y: { ticks: { font: chartFont }, grid: gridStyle } } },
+      });
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
+  loadAnalytics();
+</script>
+</body>
+</html>

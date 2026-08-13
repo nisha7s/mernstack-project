@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dream Life Planner — Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card glass">
+    <div class="auth-logo"><i class="fa-solid fa-spa"></i> Dream Life Planner</div>
+    <p class="auth-sub">Welcome back! Log in to keep planning your dream life 💫</p>
+
+    <div class="auth-error" id="error-box"></div>
+
+    <form class="auth-form" id="login-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="input-icon-wrap">
+          <i class="fa-solid fa-envelope"></i>
+          <input class="input" type="email" id="email" placeholder="you@example.com" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-icon-wrap">
+          <i class="fa-solid fa-lock"></i>
+          <input class="input" type="password" id="password" placeholder="••••••••" required />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="login-btn">
+        <span id="login-btn-text">Log In</span>
+      </button>
+    </form>
+
+    <p class="auth-switch">Don't have an account? <a href="signup.html">Create one</a></p>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  Auth.redirectIfLoggedIn();
+
+  const form = document.getElementById("login-form");
+  const errorBox = document.getElementById("error-box");
+  const btn = document.getElementById("login-btn");
+  const btnText = document.getElementById("login-btn-text");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorBox.classList.remove("show");
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    btn.disabled = true;
+    btnText.innerHTML = '<span class="loader"></span>';
+
+    try {
+      const data = await Api.login({ email, password });
+      const { token, ...user } = data;
+      Auth.setSession(user, token);
+      window.location.href = "dashboard.html";
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.classList.add("show");
+      btn.disabled = false;
+      btnText.textContent = "Log In";
+    }
+  });
+</script>
+</body>
+</html>

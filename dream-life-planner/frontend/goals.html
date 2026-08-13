@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Goals — Dream Life Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell" id="app-shell">
+  <main class="main-content">
+    <div class="mobile-topbar">
+      <button class="hamburger" id="hamburger-btn"><i class="fa-solid fa-bars"></i></button>
+      <div class="auth-logo" style="font-size:1.1rem;"><i class="fa-solid fa-spa"></i> Dream Life</div>
+      <div style="width:42px;"></div>
+    </div>
+
+    <div class="topbar">
+      <div>
+        <h1>Goals</h1>
+        <p class="greet-sub">Dream it. Plan it. Do it.</p>
+      </div>
+      <button class="btn btn-primary" id="add-goal-btn"><i class="fa-solid fa-plus"></i> New Goal</button>
+    </div>
+
+    <div class="goal-tabs">
+      <button class="goal-tab active" data-type="short">🌱 Short-Term</button>
+      <button class="goal-tab" data-type="long">🏆 Long-Term</button>
+    </div>
+
+    <div class="goal-grid" id="goal-grid"></div>
+  </main>
+</div>
+
+<!-- Add Goal Modal -->
+<div class="modal-overlay" id="goal-modal">
+  <div class="modal-box glass">
+    <div class="modal-head">
+      <h2>New Goal</h2>
+      <button class="modal-close" onclick="closeModal('goal-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="goal-form">
+      <div class="field">
+        <label for="goal-title">Goal Name</label>
+        <input class="input" type="text" id="goal-title" placeholder="e.g. Buy a Car" required />
+      </div>
+      <div class="field">
+        <label for="goal-type">Type</label>
+        <select class="input" id="goal-type">
+          <option value="short">Short-Term</option>
+          <option value="long">Long-Term</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="goal-date">Target Date</label>
+        <input class="input" type="date" id="goal-date" />
+      </div>
+      <div class="field">
+        <label>Checklist Items (one per line)</label>
+        <textarea class="input" id="goal-checklist" placeholder="Save Money&#10;Learn Driving&#10;Book Test Drive&#10;Buy Car"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary w-full" onclick="closeModal('goal-modal')">Cancel</button>
+        <button type="submit" class="btn btn-primary w-full">Create Goal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  Auth.requireAuth();
+  mountAppShell("goals.html");
+
+  let currentType = "short";
+
+  document.querySelectorAll(".goal-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".goal-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      currentType = tab.dataset.type;
+      loadGoals();
+    });
+  });
+
+  async function loadGoals() {
+    try {
+      const goals = await Api.getGoals(currentType);
+      const grid = document.getElementById("goal-grid");
+
+      if (goals.length === 0) {
+        grid.innerHTML = `<div class="card empty-state" style="grid-column:1/-1;"><i class="fa-solid fa-bullseye"></i><p>No ${currentType}-term goals yet. Create one to get started!</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = goals.map((g) => `
+        <div class="card goal-card">
+          <div class="goal-card-head">
+            <div>
+              <h3 class="goal-title">${g.title}</h3>
+              ${g.targetDate ? `<p class="goal-date"><i class="fa-solid fa-flag-checkered"></i> ${formatDate(g.targetDate)}</p>` : ""}
+            </div>
+            <button class="btn-icon" onclick="deleteGoal('${g._id}')"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${g.progress}%;"></div></div>
+          <div class="progress-pct">${g.progress}% complete</div>
+          <div class="checklist">
+            ${g.checklist.map((item) => `
+              <label class="check-item ${item.completed ? "done" : ""}">
+                <input type="checkbox" ${item.completed ? "checked" : ""} onchange="toggleItem('${g._id}','${item._id}')" />
+                <span>${item.text}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="checklist-add">
+            <input class="input" type="text" placeholder="Add checklist item..." id="new-item-${g._id}" />
+            <button class="btn btn-secondary btn-sm" onclick="addItem('${g._id}')"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      `).join("");
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
+  async function toggleItem(goalId, itemId) {
+    try {
+      await Api.toggleChecklistItem(goalId, itemId);
+      loadGoals();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
+  async function addItem(goalId) {
+    const input = document.getElementById(`new-item-${goalId}`);
+    const text = input.value.trim();
+    if (!text) return;
+    try {
+      await Api.addChecklistItem(goalId, text);
+      loadGoals();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
+  async function deleteGoal(id) {
+    if (!confirm("Delete this goal?")) return;
+    try {
+      await Api.deleteGoal(id);
+      showToast("Goal deleted", "success");
+      loadGoals();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
+  document.getElementById("add-goal-btn").addEventListener("click", () => {
+    document.getElementById("goal-form").reset();
+    document.getElementById("goal-type").value = currentType;
+    openModal("goal-modal");
+  });
+
+  document.getElementById("goal-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const title = document.getElementById("goal-title").value.trim();
+    const type = document.getElementById("goal-type").value;
+    const targetDate = document.getElementById("goal-date").value;
+    const checklist = document.getElementById("goal-checklist").value
+      .split("\n").map((s) => s.trim()).filter(Boolean);
+
+    try {
+      await Api.addGoal({ title, type, targetDate, checklist });
+      showToast("Goal created", "success");
+      closeModal("goal-modal");
+      if (type === currentType) loadGoals();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  });
+
+  loadGoals();
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Income — Dream Life Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell" id="app-shell">
+  <main class="main-content">
+    <div class="mobile-topbar">
+      <button class="hamburger" id="hamburger-btn"><i class="fa-solid fa-bars"></i></button>
+      <div class="auth-logo" style="font-size:1.1rem;"><i class="fa-solid fa-spa"></i> Dream Life</div>
+      <div style="width:42px;"></div>
+    </div>
+
+    <div class="topbar">
+      <div>
+        <h1>Income</h1>
+        <p class="greet-sub">Track every rupee coming in</p>
+      </div>
+      <button class="btn btn-primary" id="add-income-btn"><i class="fa-solid fa-plus"></i> Add Income</button>
+    </div>
+
+    <div class="tx-list" id="income-list"></div>
+  </main>
+</div>
+
+<!-- Add/Edit Income Modal -->
+<div class="modal-overlay" id="income-modal">
+  <div class="modal-box glass">
+    <div class="modal-head">
+      <h2 id="income-modal-title">Add Income</h2>
+      <button class="modal-close" onclick="closeModal('income-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="income-form">
+      <input type="hidden" id="income-id" />
+      <div class="field">
+        <label for="income-amount">Amount (₹)</label>
+        <input class="input" type="number" id="income-amount" min="0.01" step="0.01" required />
+      </div>
+      <div class="field">
+        <label for="income-category">Category</label>
+        <select class="input" id="income-category">
+          <option>Salary</option><option>Freelance</option><option>Gift</option>
+          <option>Investment</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="income-date">Date</label>
+        <input class="input" type="date" id="income-date" required />
+      </div>
+      <div class="field">
+        <label for="income-desc">Description</label>
+        <textarea class="input" id="income-desc" placeholder="Optional note..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary w-full" onclick="closeModal('income-modal')">Cancel</button>
+        <button type="submit" class="btn btn-primary w-full">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  Auth.requireAuth();
+  mountAppShell("income.html");
+
+  const CATS = { Salary: "fa-money-check-dollar", Freelance: "fa-laptop", Gift: "fa-gift", Investment: "fa-chart-line", Other: "fa-ellipsis" };
+
+  async function loadIncomes() {
+    try {
+      const incomes = await Api.getIncomes();
+      const list = document.getElementById("income-list");
+      if (incomes.length === 0) {
+        list.innerHTML = `<div class="card empty-state"><i class="fa-solid fa-sack-dollar"></i><p>No income added yet. Tap "Add Income" to get started!</p></div>`;
+        return;
+      }
+      list.innerHTML = incomes.map((tx) => `
+        <div class="card tx-item">
+          <div class="tx-left">
+            <div class="tx-icon" style="background:${CATEGORY_COLORS[tx.category] || '#c9b6f2'};">
+              <i class="fa-solid ${CATS[tx.category] || 'fa-circle'}"></i>
+            </div>
+            <div class="tx-info">
+              <h4>${tx.category}${tx.description ? " · " + tx.description : ""}</h4>
+              <p>${formatDate(tx.date)}</p>
+            </div>
+          </div>
+          <div class="flex gap-8" style="align-items:center;">
+            <div class="tx-amount income">+${formatMoney(tx.amount)}</div>
+            <div class="tx-actions">
+              <button class="btn-icon" onclick='editIncome(${JSON.stringify(tx)})'><i class="fa-solid fa-pen"></i></button>
+              <button class="btn-icon" onclick="deleteIncome('${tx._id}')"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
+  document.getElementById("add-income-btn").addEventListener("click", () => {
+    document.getElementById("income-form").reset();
+    document.getElementById("income-id").value = "";
+    document.getElementById("income-modal-title").textContent = "Add Income";
+    document.getElementById("income-date").value = todayISO();
+    openModal("income-modal");
+  });
+
+  function editIncome(tx) {
+    document.getElementById("income-id").value = tx._id;
+    document.getElementById("income-amount").value = tx.amount;
+    document.getElementById("income-category").value = tx.category;
+    document.getElementById("income-date").value = tx.date.slice(0, 10);
+    document.getElementById("income-desc").value = tx.description || "";
+    document.getElementById("income-modal-title").textContent = "Edit Income";
+    openModal("income-modal");
+  }
+
+  async function deleteIncome(id) {
+    if (!confirm("Delete this income entry?")) return;
+    try {
+      await Api.deleteIncome(id);
+      showToast("Income deleted", "success");
+      loadIncomes();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
+  document.getElementById("income-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("income-id").value;
+    const payload = {
+      amount: Number(document.getElementById("income-amount").value),
+      category: document.getElementById("income-category").value,
+      date: document.getElementById("income-date").value,
+      description: document.getElementById("income-desc").value,
+    };
+    try {
+      if (id) {
+        await Api.updateIncome(id, payload);
+        showToast("Income updated", "success");
+      } else {
+        await Api.addIncome(payload);
+        showToast("Income added", "success");
+      }
+      closeModal("income-modal");
+      loadIncomes();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  });
+
+  loadIncomes();
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Dream Life Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell" id="app-shell">
+  <main class="main-content">
+    <div class="mobile-topbar">
+      <button class="hamburger" id="hamburger-btn"><i class="fa-solid fa-bars"></i></button>
+      <div class="auth-logo" style="font-size:1.1rem;"><i class="fa-solid fa-spa"></i> Dream Life</div>
+      <div style="width:42px;"></div>
+    </div>
+
+    <div class="topbar">
+      <div>
+        <h1>Welcome back, <span data-user-name>friend</span> 👋</h1>
+        <p class="greet-sub" id="today-date"></p>
+      </div>
+      <div class="topbar-right">
+        <img class="avatar" data-user-avatar src="https://api.dicebear.com/7.x/thumbs/svg?seed=dream" alt="avatar" />
+      </div>
+    </div>
+
+    <section class="stat-grid">
+      <div class="card stat-card">
+        <div class="stat-icon pink"><i class="fa-solid fa-wallet"></i></div>
+        <div><div class="stat-label">Wallet Balance</div><div class="stat-value" id="stat-balance">₹0</div></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon sky"><i class="fa-solid fa-arrow-down"></i></div>
+        <div><div class="stat-label">Today's Income</div><div class="stat-value" id="stat-today-income">₹0</div></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon lav"><i class="fa-solid fa-arrow-up"></i></div>
+        <div><div class="stat-label">Today's Expense</div><div class="stat-value" id="stat-today-expense">₹0</div></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon green"><i class="fa-solid fa-piggy-bank"></i></div>
+        <div><div class="stat-label">Savings</div><div class="stat-value" id="stat-savings">₹0</div></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="section-title"><h2>Income vs Expense</h2></div>
+        <div class="chart-wrap"><canvas id="summaryChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="section-title"><h2>Quick Summary</h2></div>
+        <div class="list-clean" id="quick-summary-list"></div>
+        <a href="analytics.html" class="btn btn-secondary btn-block mt-16"><i class="fa-solid fa-chart-pie"></i> View Full Analytics</a>
+      </div>
+    </section>
+
+    <section class="mt-24">
+      <div class="section-title">
+        <h2>Recent Transactions</h2>
+        <a href="income.html" class="muted" style="font-size:0.85rem;">See all →</a>
+      </div>
+      <div class="tx-list" id="recent-tx-list"></div>
+    </section>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  Auth.requireAuth();
+  mountAppShell("dashboard.html");
+
+  document.getElementById("today-date").textContent = new Date().toLocaleDateString("en-IN", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric",
+  });
+
+  let summaryChart;
+
+  async function loadDashboard() {
+    try {
+      const [summary, incomes, expenses] = await Promise.all([
+        Api.getSummary(), Api.getIncomes(), Api.getExpenses(),
+      ]);
+
+      document.getElementById("stat-balance").textContent = formatMoney(summary.walletBalance);
+      document.getElementById("stat-today-income").textContent = formatMoney(summary.todayIncome);
+      document.getElementById("stat-today-expense").textContent = formatMoney(summary.todayExpense);
+      document.getElementById("stat-savings").textContent = formatMoney(summary.savings);
+
+      // Quick summary list
+      const summaryList = document.getElementById("quick-summary-list");
+      summaryList.innerHTML = `
+        <div class="list-row"><span>Total Income</span><strong style="color:#4caf82;">${formatMoney(summary.totalIncome)}</strong></div>
+        <div class="list-row"><span>Total Expense</span><strong style="color:#e6667a;">${formatMoney(summary.totalExpense)}</strong></div>
+        <div class="list-row"><span>Transactions</span><strong>${incomes.length + expenses.length}</strong></div>
+      `;
+
+      // Chart: Income vs Expense
+      const ctx = document.getElementById("summaryChart");
+      if (summaryChart) summaryChart.destroy();
+      summaryChart = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: ["Income", "Expense"],
+          datasets: [{
+            data: [summary.totalIncome, summary.totalExpense],
+            backgroundColor: ["#7fc2f0", "#ff9fc7"],
+            borderWidth: 0,
+            hoverOffset: 8,
+          }],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { font: { family: "Poppins" }, padding: 16 } } },
+          cutout: "68%",
+        },
+      });
+
+      // Recent transactions (merge + sort)
+      const merged = [
+        ...incomes.map((i) => ({ ...i, kind: "income" })),
+        ...expenses.map((e) => ({ ...e, kind: "expense" })),
+      ].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6);
+
+      const txList = document.getElementById("recent-tx-list");
+      if (merged.length === 0) {
+        txList.innerHTML = `<div class="card empty-state"><i class="fa-solid fa-receipt"></i><p>No transactions yet. Add your first income or expense!</p></div>`;
+      } else {
+        txList.innerHTML = merged.map((tx) => `
+          <div class="card tx-item">
+            <div class="tx-left">
+              <div class="tx-icon" style="background:${CATEGORY_COLORS[tx.category] || '#c9b6f2'};">
+                <i class="fa-solid ${CATEGORY_ICONS[tx.category] || 'fa-circle'}"></i>
+              </div>
+              <div class="tx-info">
+                <h4>${tx.category}${tx.description ? " · " + tx.description : ""}</h4>
+                <p>${formatDate(tx.date)}</p>
+              </div>
+            </div>
+            <div class="tx-amount ${tx.kind}">${tx.kind === "income" ? "+" : "-"}${formatMoney(tx.amount)}</div>
+          </div>
+        `).join("");
+      }
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
+  loadDashboard();
+</script>
+</body>
+</html>

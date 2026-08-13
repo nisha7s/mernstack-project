@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profile — Dream Life Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell" id="app-shell">
+  <main class="main-content">
+    <div class="mobile-topbar">
+      <button class="hamburger" id="hamburger-btn"><i class="fa-solid fa-bars"></i></button>
+      <div class="auth-logo" style="font-size:1.1rem;"><i class="fa-solid fa-spa"></i> Dream Life</div>
+      <div style="width:42px;"></div>
+    </div>
+
+    <div class="topbar">
+      <div>
+        <h1>Profile</h1>
+        <p class="greet-sub">Manage your account details</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="profile-header">
+        <div class="profile-avatar-wrap">
+          <img class="profile-avatar" id="profile-avatar" src="https://api.dicebear.com/7.x/thumbs/svg?seed=dream" alt="avatar" />
+          <button class="avatar-edit-btn" id="photo-edit-btn"><i class="fa-solid fa-camera"></i></button>
+          <input type="file" id="photo-input" accept="image/*" class="hidden" />
+        </div>
+        <div>
+          <h2 id="profile-name-display">—</h2>
+          <p class="muted" id="profile-email-display">—</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col mt-24">
+      <div class="card">
+        <div class="section-title"><h2><i class="fa-solid fa-user-pen"></i> Edit Details</h2></div>
+        <form id="profile-form">
+          <div class="field">
+            <label for="profile-name">Full Name</label>
+            <input class="input" type="text" id="profile-name" required />
+          </div>
+          <div class="field">
+            <label for="profile-balance">Wallet Starting Balance (₹)</label>
+            <input class="input" type="number" id="profile-balance" min="0" />
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Save Changes</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><h2><i class="fa-solid fa-lock"></i> Change Password</h2></div>
+        <form id="password-form">
+          <div class="field">
+            <label for="current-password">Current Password</label>
+            <input class="input" type="password" id="current-password" required />
+          </div>
+          <div class="field">
+            <label for="new-password">New Password</label>
+            <input class="input" type="password" id="new-password" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Update Password</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  Auth.requireAuth();
+  mountAppShell("profile.html");
+
+  function fillProfile() {
+    const user = Auth.getUser();
+    if (!user) return;
+    document.getElementById("profile-name-display").textContent = user.name;
+    document.getElementById("profile-email-display").textContent = user.email;
+    document.getElementById("profile-name").value = user.name;
+    document.getElementById("profile-balance").value = user.initialBalance || 0;
+    if (user.profilePhoto) document.getElementById("profile-avatar").src = resolveImg(user.profilePhoto);
+  }
+  fillProfile();
+
+  document.getElementById("photo-edit-btn").addEventListener("click", () => {
+    document.getElementById("photo-input").click();
+  });
+
+  document.getElementById("photo-input").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const formData = new FormData();
+    formData.append("profilePhoto", file);
+    try {
+      const data = await Api.updatePhoto(formData);
+      Auth.updateUser({ profilePhoto: data.profilePhoto });
+      document.getElementById("profile-avatar").src = resolveImg(data.profilePhoto);
+      document.querySelectorAll("[data-user-avatar]").forEach((el) => (el.src = resolveImg(data.profilePhoto)));
+      showToast("Profile photo updated", "success");
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  });
+
+  document.getElementById("profile-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("profile-name").value.trim();
+    const initialBalance = Number(document.getElementById("profile-balance").value);
+    try {
+      const data = await Api.updateProfile({ name, initialBalance });
+      Auth.updateUser({ name: data.name, initialBalance: data.initialBalance });
+      fillProfile();
+      document.querySelectorAll("[data-user-name]").forEach((el) => (el.textContent = data.name));
+      showToast("Profile updated", "success");
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  });
+
+  document.getElementById("password-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const currentPassword = document.getElementById("current-password").value;
+    const newPassword = document.getElementById("new-password").value;
+    try {
+      await Api.changePassword({ currentPassword, newPassword });
+      showToast("Password updated", "success");
+      document.getElementById("password-form").reset();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  });
+</script>
+</body>
+</html>
