@@ -7,13 +7,14 @@ const cors = require("cors");
 const path = require("path");
 const connectDB = require("./config/db");
 
-// Route imports
+// Route handler
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const incomeRoutes = require("./routes/incomeRoutes");
 const expenseRoutes = require("./routes/expenseRoutes");
 const goalRoutes = require("./routes/goalRoutes");
 const diaryRoutes = require("./routes/diaryRoutes");
+
 const calendarRoutes = require("./routes/calendarRoutes");
 
 // Connect to MongoDB
